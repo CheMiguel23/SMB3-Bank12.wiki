@@ -2,7 +2,7 @@
 
 # Overview
 
-<img src="https://github.com/CheMiguel23/SMB3-Bank12/blob/bcdb7bea7c064f676dfee6555c6fbddc48d1f188/b12-wiki/Level%20Editor/level-editor.png" width="800" alt="Level Editor"/>
+<img width="800" alt="Level Editor" src="https://github.com/user-attachments/assets/8a59610b-0d90-4841-b8df-8b029cb3824f" />
 
 The Level Editor is the main workspace for building and editing SMB3 rooms. It consists of:
 
@@ -16,18 +16,23 @@ The Level Editor is the main workspace for building and editing SMB3 rooms. It c
 
 ## Level Tree
 
-<img src="https://github.com/CheMiguel23/SMB3-Bank12/blob/bcdb7bea7c064f676dfee6555c6fbddc48d1f188/b12-wiki/Level%20Editor/level-tree.png" width="180" align="right" alt="Level Tree"/>
+<img width="250" align="right" alt="Level Tree" src="https://github.com/user-attachments/assets/da27da09-b3d3-44a3-9eff-dc25e5c13c9b" />
 
 Level Tree is a list of all rooms available in the project, including:
 
 - `World-slot levels` - Normal rows tied to a world `normal nodes` and slot index, e.g. `W1_03`.
 - `Alt rooms` - Linked child rooms in the same family, e.g. `W1_03 [d1]`.
 - `Common Levels` - Shared rooms used by the game in many places, such as Generic Exit rooms, Big `[?] Block` bonus rooms, Coin Ship rooms, White Toad House rooms, Warp Whistle House rooms, and airship room families.
-- `Unassigned Levels` Project-owned rooms not bound to a world slot and therefore don't take any bank memory, meaning you can store as many as you want and swap levels freely! See the [Memory Management](Memory-Management) page for more info.
+- `Unassigned Levels` - Project-owned rooms not bound to a world slot and therefore don't take any bank memory, meaning you can store as many as you want and swap levels freely! See the [Memory Management](Memory-Management) page for more info.
 
-- `Alt rooms` — Linked child rooms in the same family, e.g. `W1_03 [d1]`.
-- `Common Levels` — Shared rooms used by the game in many places...
-- `Unassigned Levels` — Project-owned rooms not bound to a world slot...
+Level Tree context menu includes:
+- `Rename` - change the visible name of the room
+- `Unassign` - available for world-map root levels and removes the selected world-map assignment without deleting the level. The level then appears under `Unassigned` Levels.
+- `Delete` - available for world-map and unassigned levels, including alt levels.
+  - Deleting a level shows a confirmation prompt and **permanently** removes that level file from the project.
+  - If the deleted level is part of an alt chain, the remaining chain is repaired automatically.
+  - If a main assigned level is deleted and it has an alt, the first alt is promoted into its place.
+  - Any world-map and object-source references to the deleted level are cleared automatically to avoid broken references.
 
 ### Columns
 
@@ -43,10 +48,21 @@ Alt levels (or sub-levels) are displayed directly under their parent room.
 
 Canvas toolbar is located on top of the `Canvas` window and allows to...
 
-<img src="https://github.com/CheMiguel23/SMB3-Bank12/blob/7beef1ca5b699879bab7491d4893888637a77673/b12-wiki/Level%20Editor/canvas-toolbar.png" width="800" alt="Canvas Toolbar"/>
+<img width="800" alt="Canvas Toolbar" src="https://github.com/user-attachments/assets/1ec52069-bd48-40b1-8ce4-5c0dddf82ced" />
 
 Available controls from left to right:
-- `Undo` (Ctrl+Z) - undo last action (up to 500), individual history for each opened level
-- `Redo` (Ctrl+Y / Ctrl+Shift+Z) - redo last action
-- <picture> <source media="(prefers-color-scheme: dark)" srcset="https://github.com/CheMiguel23/SMB3-Bank12/blob/a90050918824d8e8f1368f2d5537f702ef6e0e00/b12-wiki/svg/delete_sweep_24dp_white.svg"/>
-  <img src="https://github.com/CheMiguel23/SMB3-Bank12/blob/a90050918824d8e8f1368f2d5537f702ef6e0e00/b12-wiki/svg/delete_sweep_24dp_black.svg" width="20"/> </picture> `Clear` - Clears the level - removes all tiles and objects (undoable)
+<table align="right"><tr><td align="center">
+<img width="300" align="right" alt="Anim+P-Switch" src="https://github.com/user-attachments/assets/c7df7b49-a49a-4411-bf13-78937d797c13" />
+<br/><sub>Animation and P-Switch toggles</sub>
+</td></tr></table>
+
+- ![Undo](https://github.com/user-attachments/assets/21e3bcf8-572a-401e-a169-435cb9ad5cfd)
+`Undo` (Ctrl+Z) - undo last action (up to 500), individual history for each opened level
+- ![Redo](https://github.com/user-attachments/assets/1ed21951-fff3-4765-b7f6-03a683bc6750)
+ `Redo` (Ctrl+Y / Ctrl+Shift+Z) - redo last action
+- ![Clear](https://github.com/user-attachments/assets/c73f4978-495e-44e0-99c1-783e7b6bd478)
+`Clear` - Clears the level - removes all tiles and objects (undoable)
+- ![Tiles](https://github.com/user-attachments/assets/9a7c2c5c-ea4b-481c-882b-85be5b216702) `Tiles` (Ctrl+T) - display all `metatiles` available for the selected `Level tileset`
+- ![P-sw](https://github.com/user-attachments/assets/29034305-ff61-4c57-bf89-a1a285ba6a8d) `P-Switch` - mimics the game P-Switch
+- ![Animation](https://github.com/user-attachments/assets/2c3c05d8-2ce3-43cb-84b3-d9a02bdeee28) `Animation` toggles animation similar to the game
+- 
