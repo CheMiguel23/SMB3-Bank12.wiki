@@ -2,7 +2,7 @@
 
 # Overview
 
-<img src="https://github.com/CheMiguel23/SMB3-Bank12/blob/bcdb7bea7c064f676dfee6555c6fbddc48d1f188/b12-wiki/Level%20Editor/level-editor.png" width="800" alt="Level Tree"/>
+<img src="https://github.com/CheMiguel23/SMB3-Bank12/blob/bcdb7bea7c064f676dfee6555c6fbddc48d1f188/b12-wiki/Level%20Editor/level-editor.png" width="800" alt="Level Editor"/>
 
 The Level Editor is the main workspace for building and editing SMB3 rooms. It consists of:
 
@@ -34,9 +34,19 @@ Level Tree is a list of all rooms available in the project, including:
 The tree consists of 3 columns:
 
 1. `Level Name` - Name for display purposes. Internally, rooms are handled by their ID.
-2. `Tileset` - The level's rendering tileset. This column can be hidden in Settings.
-3. `Screens` - The number of screens the level consists of. This column can be hidden in Settings.
+1. `Tileset` - The level's rendering tileset. This column can be hidden in Settings.
+1. `Screens` - The number of screens the level consists of. This column can be hidden in Settings.
 
 Alt levels (or sub-levels) are displayed directly under their parent room.
 
 ## Canvas Toolbar
+
+Canvas toolbar is located on top of the `Canvas` window and allows to...
+
+<img src="https://github.com/CheMiguel23/SMB3-Bank12/blob/7beef1ca5b699879bab7491d4893888637a77673/b12-wiki/Level%20Editor/canvas-toolbar.png" width="800" alt="Canvas Toolbar"/>
+
+Available controls from left to right:
+- `Undo` (Ctrl+Z) - undo last action (up to 500), individual history for each opened level
+- `Redo` (Ctrl+Y / Ctrl+Shift+Z) - redo last action
+- <picture> <source media="(prefers-color-scheme: dark)" srcset="https://github.com/CheMiguel23/SMB3-Bank12/blob/a90050918824d8e8f1368f2d5537f702ef6e0e00/b12-wiki/svg/delete_sweep_24dp_white.svg"/>
+  <img src="https://github.com/CheMiguel23/SMB3-Bank12/blob/a90050918824d8e8f1368f2d5537f702ef6e0e00/b12-wiki/svg/delete_sweep_24dp_black.svg" width="20"/> </picture> `Clear` - Clears the level - removes all tiles and objects (undoable)
