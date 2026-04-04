@@ -6,7 +6,8 @@ Project Hub is the first window you see when launching the application. From her
 
 ## New Project Section
 
-![New Project Section](https://github.com/CheMiguel23/SMB3-Bank12/blob/d3d906d6424b3beeaaad5b1e2274f27513aae8df/b12-wiki/Project%20Hub/new-project.png)
+<img src="https://github.com/CheMiguel23/SMB3-Bank12/blob/d3d906d6424b3beeaaad5b1e2274f27513aae8df/b12-wiki/Project%20Hub/new-project.png" width="600" alt="New Project Section"/>
+
 
 1. `Name` - The name of the project. Note: a folder with this name will be created.
 2. `ROM` - Path to the vanilla .nes file. Note: should be provided once when creating a project; after that it is copied inside the project folder and used to run the project afterwards.
@@ -15,7 +16,8 @@ Project Hub is the first window you see when launching the application. From her
 
 ## Recent Projects Section
 
-![Recent Projects Section](https://github.com/CheMiguel23/SMB3-Bank12/blob/d3d906d6424b3beeaaad5b1e2274f27513aae8df/b12-wiki/Project%20Hub/recent-projects.png)
+<img src="https://github.com/CheMiguel23/SMB3-Bank12/blob/d3d906d6424b3beeaaad5b1e2274f27513aae8df/b12-wiki/Project%20Hub/recent-projects.png" width="600" alt="Recent Projects Section"/>
+
 
 1. `List of projects` - A list of recently opened projects.
 2. `Date` - The date the project was created or imported.
