@@ -3,8 +3,11 @@
 - [📋 Changelog](Changelog)
 
 **Application**
-- [🗂️ Project Hub](Project-Hub)
+- [💾 Memory Management](Memory-Management)
+- [🔨 Build ROM / BPS](Build-ROM-/-BPS)
 - [⚙️ Settings](Settings)
+- [🗂️ Project Hub](Project-Hub)
+
 
 **Editors**
 - [⛰️ Level Editor](Level-Editor)
