@@ -1,0 +1,21 @@
+# Changelog
+
+> Last updated: 2026-04-04
+
+## v0.1.1 (2026-04-04)
+
+- Level Editor
+  - The level tree context menu now includes Rename, Unassign, and Delete.
+  - Unassign is available for world-map root levels and removes the selected world-map assignment without deleting the level. The level then appears under Unassigned Levels.
+  - Delete is available for world-map and unassigned levels, including alt levels.
+  - Deleting a level shows a confirmation prompt and permanently removes that level file from the project.
+  - If the deleted level is part of an alt chain, the remaining chain is repaired automatically.
+  - If a main assigned level is deleted and it has an alt, the first alt is promoted into its place.
+  - Any world-map and object-source references to the deleted level are cleared automatically to avoid broken references.
+  - Enabled selection box for vars/fixed when "Overlay" toggle is off
+
+---
+
+## v0.1.0 (2026-04-03)
+
+- Initial release
