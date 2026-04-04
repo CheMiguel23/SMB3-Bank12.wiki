@@ -16,7 +16,7 @@ The Level Editor is the main workspace for building and editing SMB3 rooms. It c
 
 ## Level Tree
 
-<img width="250" align="right" alt="Level Tree" src="https://github.com/user-attachments/assets/da27da09-b3d3-44a3-9eff-dc25e5c13c9b" />
+<img width="200" align="right" alt="Level Tree" src="https://github.com/user-attachments/assets/da27da09-b3d3-44a3-9eff-dc25e5c13c9b" />
 
 Level Tree is a list of all rooms available in the project, including:
 
@@ -27,7 +27,7 @@ Level Tree is a list of all rooms available in the project, including:
 
 Level Tree context menu includes:
 - `Rename` - change the visible name of the room
-- `Unassign` - available for world-map root levels and removes the selected world-map assignment without deleting the level. The level then appears under `Unassigned` Levels.
+- `Unassign` - available for world-map root levels and removes the selected world-map assignment without deleting the level. The level then appears under Unassigned Levels.
 - `Delete` - available for world-map and unassigned levels, including alt levels.
   - Deleting a level shows a confirmation prompt and **permanently** removes that level file from the project.
   - If the deleted level is part of an alt chain, the remaining chain is repaired automatically.
@@ -46,23 +46,28 @@ Alt levels (or sub-levels) are displayed directly under their parent room.
 
 ## Canvas Toolbar
 
-Canvas toolbar is located on top of the `Canvas` window and allows to...
+Canvas Toolbar is located on top of the `Canvas` window and provides controls for undo/redo, level clearing, toggling visual aids, and adding/removing screens as well as zoom controls.
 
-<img width="800" alt="Canvas Toolbar" src="https://github.com/user-attachments/assets/1ec52069-bd48-40b1-8ce4-5c0dddf82ced" />
+<img width="800" alt="Canvas Toolbar" src="https://github.com/user-attachments/assets/83a8d919-f4ec-4e6e-a1ca-f1e31b9d2148"/>
 
 Available controls from left to right:
+
 <table align="right"><tr><td align="center">
-<img width="300" align="right" alt="Anim+P-Switch" src="https://github.com/user-attachments/assets/c7df7b49-a49a-4411-bf13-78937d797c13" />
+<img width="350" alt="Anim+P-Switch" src="https://github.com/user-attachments/assets/c7df7b49-a49a-4411-bf13-78937d797c13"/>
 <br/><sub>Animation and P-Switch toggles</sub>
 </td></tr></table>
 
-- ![Undo](https://github.com/user-attachments/assets/21e3bcf8-572a-401e-a169-435cb9ad5cfd)
-`Undo` (Ctrl+Z) - undo last action (up to 500), individual history for each opened level
-- ![Redo](https://github.com/user-attachments/assets/1ed21951-fff3-4765-b7f6-03a683bc6750)
- `Redo` (Ctrl+Y / Ctrl+Shift+Z) - redo last action
-- ![Clear](https://github.com/user-attachments/assets/c73f4978-495e-44e0-99c1-783e7b6bd478)
-`Clear` - Clears the level - removes all tiles and objects (undoable)
-- ![Tiles](https://github.com/user-attachments/assets/9a7c2c5c-ea4b-481c-882b-85be5b216702) `Tiles` (Ctrl+T) - display all `metatiles` available for the selected `Level tileset`
-- ![P-sw](https://github.com/user-attachments/assets/29034305-ff61-4c57-bf89-a1a285ba6a8d) `P-Switch` - mimics the game P-Switch
-- ![Animation](https://github.com/user-attachments/assets/2c3c05d8-2ce3-43cb-84b3-d9a02bdeee28) `Animation` toggles animation similar to the game
-- 
+- ![Undo](https://github.com/user-attachments/assets/21e3bcf8-572a-401e-a169-435cb9ad5cfd) `Undo` (Ctrl+Z) - Undo last action (up to 500), individual history for each opened level.
+- ![Redo](https://github.com/user-attachments/assets/1ed21951-fff3-4765-b7f6-03a683bc6750) `Redo` (Ctrl+Y / Ctrl+Shift+Z) - Redo last action.
+- ![Clear](https://github.com/user-attachments/assets/c73f4978-495e-44e0-99c1-783e7b6bd478) `Clear` - Clears the level, removing all tiles and objects (undoable).
+- ![Tiles](https://github.com/user-attachments/assets/9a7c2c5c-ea4b-481c-882b-85be5b216702) `Tiles` (Ctrl+T) - Display all `metatiles` available for the selected `Level Tileset`.
+- ![P-Switch](https://github.com/user-attachments/assets/29034305-ff61-4c57-bf89-a1a285ba6a8d) `P-Switch` - Mimics the game P-Switch.
+- ![Animation](https://github.com/user-attachments/assets/2c3c05d8-2ce3-43cb-84b3-d9a02bdeee28) `Animation` - Toggles tile animations as they appear in-game.
+- ![Grid Lines](https://github.com/user-attachments/assets/921c40e8-9d3e-4422-9128-259ccd83f65e)![Grid Lines Off](https://github.com/user-attachments/assets/100c3b1e-9b4e-41a6-8d4f-64711c28b59a) `Grid Lines` - Toggles grid lines and row numbers on/off. Color and width can be configured in `Settings > Canvases`.
+- ![Screen Boundaries](https://github.com/user-attachments/assets/a9a2709f-c00d-40dc-8bc1-cc31d22bd1c9) `Screen Boundaries` - Toggles screen boundary lines (every 16 columns) and screen numbers on/off. Color and width can be configured in `Settings > Canvases`.
+- ![Overlays](https://github.com/user-attachments/assets/cfd10048-afae-4f37-8da3-07acbd5f56ef) `Overlays` - Toggles semi-transparent overlays and tile indicators on/off. Colors can be configured in `Settings > Canvases`.
+- ![Viewport](https://github.com/user-attachments/assets/58346c68-3982-488e-8feb-da6bb5c480c8) `Viewport` - Shows visible vertical area (WIP)
+- ![Remove Screen](https://github.com/user-attachments/assets/e5b522af-3d2a-46d0-b436-9f93aab07e18)![Add Screen](https://github.com/user-attachments/assets/d9c5b350-ebbb-43fd-9b9f-5f4d1d71302f) - `Remove/Add Screen` - Removes the last screen or adds an empty screen to the end of the level. The number of screens is shown between the two buttons.
+- `Zoom` - Allows you to control the zoom level, including by entering a value manually.
+
+> ⚠️ **Important:** Some `objects`, e.g. all types of `Cannon fire`, are not rendered and are represented as a solid red tile. Turning `Overlays` off will hide them completely from the canvas.
