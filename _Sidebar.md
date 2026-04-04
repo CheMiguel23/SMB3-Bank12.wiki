@@ -6,7 +6,7 @@
 - 💾 Memory Management
 - 🔨 Build ROM / BPS
 - ⚙️ Settings
-- 🗂️ Project Hub
+- [🗂️ Project Hub](Project-Hub)
 
 **Editors**
 - [⛰️ Level Editor](Level-Editor)
