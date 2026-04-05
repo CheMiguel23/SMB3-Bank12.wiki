@@ -8,9 +8,9 @@ The Level Editor is the main workspace for building and editing SMB3 rooms. It c
 
 1. [`Level Tree`](#level-tree) - Allows you to see all levels in the project and open them.
 2. [`Canvas Toolbar`](#canvas-toolbar) - Canvas settings and preferences.
-3. [`Level Canvas`](#canvas) - The main working space and representation of the currently selected level.
-4. [`Palette`](#palette) - Allows you to select entries to place on the canvas.
-5. [`Right Panel`](#right-panel) - Contains 4 tabs: level-wide settings [`Header`](#header), selected-entry [`Inspector`](#inspector), room links / [`Junctions`](#junctions), and list of placed [`Entries`](#entries).
+3. [`Level Canvas`](#level-canvas) - The main working space and representation of the currently selected level.
+4. [`Level Palette`](#level-palette) - Allows you to select entries to place on the canvas.
+5. [`Right Panel`](#right-panel-tabs) - Contains 4 tabs: level-wide settings [`Header`](#header), selected-entry [`Inspector`](#inspector), room links / [`Junctions`](#junctions), and list of placed [`Entries`](#entries).
 
 > 💡 **Tip:** Use Alt+1 for quick access to the editor!
 
