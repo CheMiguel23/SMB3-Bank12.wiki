@@ -70,6 +70,7 @@ Available controls from left to right:
 - ![Remove Screen](https://github.com/user-attachments/assets/e5b522af-3d2a-46d0-b436-9f93aab07e18)![Add Screen](https://github.com/user-attachments/assets/d9c5b350-ebbb-43fd-9b9f-5f4d1d71302f) - `Remove/Add Screen` - Removes the last screen or adds an empty screen to the end of the level. The number of screens is shown between the two buttons.
 - `Zoom` - Allows you to control the zoom level, including by entering a value manually.
 
+> ℹ️ A level can have a maximum of **16 screens** (256 tile columns).
 > ⚠️ **Important:** Some `objects`, e.g. all types of `Cannon fire`, are not rendered and are represented as a solid red tile. Turning `Overlays` off will hide them completely from the canvas.
 
 ## Level Canvas
@@ -167,9 +168,103 @@ Right panel consists of:
 
 ### Inspector
 
+Displays fields for the currently selected entry on the canvas. Empty when nothing 
+is selected.
+
+Fields shown for all entry types:
+
+| Field | Description |
+|---|---|
+| `Type` | Entry type: `Var`, `Fixed`, or `Object`. |
+| `ID` | Internal entry ID. |
+| `Name` | Display name, without ID. |
+| `X` | Absolute tile column (spinbox). |
+| `Y` | Tile row from the top of the level (spinbox). 0 is the top row, 26 is the bottom - valid for regular horizontal levels. Vertical levels follow different logic. |
+
+`Var` generators also expose:
+
+| Field | Range | Description |
+|---|---|---|
+| `Height` | 0–15 | Generator height in tiles. |
+| `Width` | 0–255 | Generator width in tiles. Maximum is 255 (16 screens × 16 columns). |
+
+`Fixed` generators have no additional parameters beyond coordinates.
+
+At the bottom of the Inspector, two buttons mirror the Move to Back / Move to Front bracket functionality. Ctrl+clicking either button moves the entry all the way to the back or front.
+
+**Objects** may additionally expose:
+
+- `Variants` dropdown - available on some enemies, allows swapping the selected entry with another from the same family (e.g. swap Green Troopa for any other Troopa).
+- Special parameters — a small number of non-enemy objects expose highly specific additional fields. See individual object pages for details.
+<!-- expand later -->
+
+---
+
 ### Header
 
-### Junctions
+Level-wide settings, organized into sections.
 
-### Entries
+**Identity**
 
+| Field | Description |
+|---|---|
+| `Level Tileset` | Defines the level's rendering tileset - determines which `Var` and `Fixed` entries are available and which bank the level is stored in. |
+| `Sub-level Tileset` | Same as above, applied to the level's alt (sub) levels. |
+
+**Atmosphere**
+
+| Field | Options | Description |
+|---|---|---|
+| `Music` | 11 options | Background music track. |
+| `Time` | 200, 300, 400, ∞ | Time limit for the level. |
+
+**Layout**
+
+| Field | Options | Description |
+|---|---|---|
+| `Scrolling` | Lock (low), Follows, Free | Controls vertical camera behavior. **Lock (low):** camera stays locked to rows 15–26, follows the player up only if they climb above row 15. **Free:** camera always follows vertically. **Lock:** camera never follows above row 15. |
+| `Vertical` | Checkbox | Defines the level's orientation. Changes Y coordinate logic throughout. |
+
+**Visuals**
+
+| Field | Options | Description |
+|---|---|---|
+| `BG Tiles` | 0-22 | Background tile art. Entries compatible with the current tileset are marked. Others can still be selected. |
+| `BG Colors` | 0–7 (8 options) | Color applied to background tiles. |
+| `Sprite Colors` | 8–11 (4 options) | Color palette applied to enemies and objects. |
+
+**Spawn**
+
+Defines where Mario (or Luigi - co-op is real) enters the level. Applies to the first screen. Not applicable to alt levels unless the alt level is started as a main level.
+
+| Field | Options | Description |
+|---|---|---|
+| `Entry` | 8 options | Entry animation played when the level starts. Not used when the level is entered as an alt level. |
+| `Spawn Height` | 8 options | Row on which the player spawns. |
+| `Spawn Side` | 4 options | Column from which the player enters. |
+
+> 💡 You can also drag and drop the player spawn marker directly on the canvas to set the entry position visually.
+
+**Behavior**
+
+- `Pipes to Map` - When enabled, pipes leading to alt levels redirect to the world map instead. Map destination is defined by a `Pipe Controller` object (settings out of scope for this page).
+- `2 Player VS` - Enables 2-player VS mode. This setting exists and can be modified, but is not supported by Bank12 - behavior is undefined.
+
+**Bonus**
+
+| Field | Description |
+|---|---|
+| `White Toad House` | When enabled, a `Bonus Controller (0xD4)` object is automatically placed on the canvas. All bonus settings are managed from this section - the object itself has no additional Inspector fields. |
+| `Required Coins` | Number of coins that must be collected in the level to spawn the White Toad House on the world map after completion. |
+
+
+----
+
+<details>
+<summary>Changelog</summary>
+
+```
+2026-04-04 Initial commit
+```
+
+</details>
