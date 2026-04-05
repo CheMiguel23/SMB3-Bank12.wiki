@@ -50,6 +50,7 @@ At the top of the right panel, two dropdowns define the source:
 Displays all metatiles available for the selected tileset and BG bank combination. Supports zoom and pan.
 
 When a generator is selected in the tree, its corresponding metatile is highlighted with a yellow border in this view.
+
 ---
 
 ### Editing a Metatile
@@ -87,6 +88,105 @@ Below the enlarged metatile, the right panel shows the 4 individual tiles that f
 | `LR` | Lower Right |
 
 Each quadrant displays the tile graphic and its hex index. Click any quadrant to open the tile picker and replace that tile.
+
+## Objects
+
+<img width="800" alt="Objects mode" src="placeholder"/>
+
+Edit individual tiles that form in-game objects and characters. Objects are assembled from individual tiles. Clicking any tile within the assembled view selects it for editing.
+
+---
+
+### Tree
+
+The left panel lists all objects organized into groups.
+
+Animated objects form collapsible groups:
+- The object itself serves as Frame 1.
+- Additional frames appear as children: `Frame 2`, `Frame 3`, etc.
+Non-animated objects appear as flat entries with no children.
+
+> ℹ️ Many objects do not yet have all frames decoded.
+
+**Level Objects**
+All objects placeable via the Level Editor, plus additional derived objects such as mushroom variants. 
+
+
+**World Map**
+Map objects as they appear on the world map.
+
+**Kings**
+Two groups of 7 objects each:
+- Normal form
+- Transformed form
+
+**Bosses**
+All Koopalings with their animation frames, and an **Extras** subgroup containing 
+additional objects used by Koopalings such as balls and rays.
+
+**Players**
+Mario and Luigi in all forms and animation frames.
+
+**Specials**
+Reward objects.
+
+**NPCs**
+Toad in two variations.
+
+---
+
+### Center Panel
+
+Displays the assembled object built from individual tiles. Clicking any tile within the assembled object selects it for editing in the right panel.
+
+---
+
+### Right Panel
+
+- `Enlarged tile` - The selected tile shown at larger scale in greyscale by default.
+- `Colors` - 4 color swatches derived from the sprite palette. Click any color to select it for drawing.
+- `Greyscale` checkbox - Toggle color rendering on the enlarged tile.
+- `Mirror` checkbox - Mirrors the tile horizontally.
+- `Sprite Palette` - Dropdown to select the active sprite palette (8–11). Controls which colors are shown in the color swatches.
+
+**Drawing:**
+
+Left-click draws the selected color. Right-click paints transparent. The first color is always transparent (shown as grey in the swatch). All changes are immediately reflected in the assembled object view and in the Preview panel.
+
+## Tiles
+
+<img width="800" alt="Tiles mode" src="placeholder"/>
+
+Edit raw tile banks directly. Tiles are the base graphic units that metatiles and objects are assembled from.
+
+---
+
+### Tree
+
+A flat list of all tile banks in the project — 128 banks in total (`0x00`–`0x7F`). Four banks are animated - `0x60`, `0x62`, `0x64`, `0x66` - and cycle between each other continuously. Animation cannot be disabled and is always live in the center panel.
+
+> ℹ️ Animation controls and settings will be added in a future version.
+
+---
+
+### Center Panel
+
+Displays the selected tile bank as an 8×8 grid of 64 tiles. Colors are applied based on the palette and sub-palette selected in the right panel. Defaults to greyscale until a palette is selected. Animated banks show live animation.
+
+Clicking any tile selects it for editing in the right panel.
+
+---
+
+### Right Panel
+
+- `Enlarged tile` - The selected tile shown at larger scale. Colors reflect the selected palette and sub-palette.
+- `Colors` - Color swatches for the selected palette and sub-palette. For reference only - colors are not stored on the tile itself.
+- `Palette` dropdown - Selects the palette to preview colors from.
+- `Sub-palette` dropdown - Selects the sub-palette within the chosen palette.
+
+**Drawing:**
+
+Left-click draws the selected color. Right-click paints transparent. The first color is always transparent. All changes are immediately reflected in the center panel and in the Preview panel.
 
 ----
 
