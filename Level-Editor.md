@@ -39,8 +39,8 @@ Level Tree context menu includes:
 The tree consists of 3 columns:
 
 1. `Level Name` - Name for display purposes. Internally, rooms are handled by their ID.
-1. `Tileset` - The level's rendering tileset. This column can be hidden in Settings.
-1. `Screens` - The number of screens the level consists of. This column can be hidden in Settings.
+2. `Tileset` - The level's rendering tileset. This column can be hidden in Settings.
+3. `Screens` - The number of screens the level consists of. This column can be hidden in Settings.
 
 Alt levels (or sub-levels) are displayed directly under their parent room.
 
@@ -182,16 +182,15 @@ is selected.
 
 Fields shown for all entry types:
 
-`Type` - Entry type: `Var`, `Fixed`, or `Object`.
-`ID` - Internal entry ID.
-`Name` - Display name, without ID.
-`X` - Absolute tile column (spinbox).
-`Y` - Tile row from the top of the level (spinbox). 0 is the top row, 26 is the bottom - valid for regular horizontal levels. Vertical levels follow different logic.
+- `Type` - Entry type: `Var`, `Fixed`, or `Object`.
+- `ID` - Internal entry ID.
+- `Name` - Display name, without ID.
+- `X` - Absolute tile column (spinbox).
+- `Y` - Tile row from the top of the level (spinbox). 0 is the top row, 26 is the bottom - valid for regular horizontal levels. Vertical levels follow different logic.
 
 `Var` generators also expose:
-
-`Height` - Generator height in tiles.
-`Width` - Generator width in tiles. Maximum is 255 (16 screens × 16 columns).
+- `Height` - Generator height in tiles.
+- `Width` - Generator width in tiles. Maximum is 255 (16 screens × 16 columns).
 
 `Fixed` generators have no additional parameters beyond coordinates.
 
@@ -216,32 +215,32 @@ Level-wide settings, organized into sections.
 
 **Identity**
 
-`Level Tileset` - Defines the level's rendering tileset - determines which `Var` and `Fixed` entries are available and which bank the level is stored in.
-`Sub-level Tileset` - Same as above, applied to the level's alt (sub) levels.
+- `Level Tileset` - Defines the level's rendering tileset - determines which `Var` and `Fixed` entries are available and which bank the level is stored in.
+- `Sub-level Tileset` - Same as above, applied to the level's alt (sub) levels.
 
 **Atmosphere**
 
-`Music` - Background music track.
-`Time` - Time limit for the level.
+- `Music` - Background music track.
+- `Time` - Time limit for the level.
 
 **Layout**
 
-`Scrolling` - Controls vertical camera behavior. **Lock (low):** camera stays locked to rows 15–26, follows the player up only if they climb above row 15. **Free:** camera always follows vertically. **Lock:** camera never follows above row 15.
-`Vertical` - Defines the level's orientation. Changes Y coordinate logic throughout.
+- `Scrolling` - Controls vertical camera behavior. **Lock (low):** camera stays locked to rows 15–26, follows the player up only if they climb above row 15. **Free:** camera always follows vertically. **Lock:** camera never follows above row 15.
+- `Vertical` - Defines the level's orientation. Changes Y coordinate logic throughout.
 
 **Visuals**
 
-`BG Tiles` - Background tile art. Entries compatible with the current tileset are marked. Others can still be selected.
-`BG Colors` - Color applied to background tiles.
-`Sprite Colors` - Color palette applied to enemies and objects.
+- `BG Tiles` - Background tile art. Entries compatible with the current tileset are marked. Others can still be selected.
+- `BG Colors` - Color applied to background tiles.
+- `Sprite Colors` - Color palette applied to enemies and objects.
 
 **Spawn**
 
 Defines where Mario (or Luigi - co-op is real) enters the level. Applies to the first screen. Not applicable to alt levels unless the alt level is started as a main level.
 
-`Entry` - Entry animation played when the level starts. Not used when the level is entered as an alt level.
-`Spawn Height` - Row on which the player spawns.
-`Spawn Side` - Column from which the player enters.
+- `Entry` - Entry animation played when the level starts. Not used when the level is entered as an alt level.
+- `Spawn Height` - Row on which the player spawns.
+- `Spawn Side` - Column from which the player enters.
 
 > 💡 You can also drag and drop the player spawn marker directly on the canvas to set the entry position visually.
 
@@ -300,15 +299,13 @@ A level can have up to **16 junction cards** - one per screen. All entry points 
 
 Each card contains:
 
-| Field | Description |
-|---|---|
-| `Junction Name` | Junction + screen index (e.g. Junction 3). |
-| `Index` | The screen number this junction affects. Must match the screen where the pipe or door is placed - a mismatched index will not work. |
-| `Entry Style` | Defines how Mario arrives in the alt level (e.g. up, down - simulating pipe entry). A directional hint marker is shown on Mario in the alt level. |
-| `Dest. Screen` | Screen in the alt level where Mario spawns (0–15). A warning is shown if the value exceeds the alt level's actual screen count. |
-| `Dest. Row` | Row where Mario spawns in the alt level. |
-| `Dest. Col` | Column where Mario spawns in the alt level. |
-| `Vert. Dest.` | Checkbox. Enable if the destination alt level is vertical. |
+- `Junction Name` - Junction + screen index (e.g. Junction 3).
+- `Index` - The screen number this junction affects. Must match the screen where the pipe or door is placed - a mismatched index will not work.
+- `Entry Style` - Defines how Mario arrives in the alt level (e.g. up, down - simulating pipe entry). A directional hint marker is shown on Mario in the alt level.
+- `Dest. Screen` - Screen in the alt level where Mario spawns (0–15). A warning is shown if the value exceeds the alt level's actual screen count.
+- `Dest. Row` - Row where Mario spawns in the alt level.
+- `Dest. Col` - Column where Mario spawns in the alt level.
+- `Vert. Dest.` - Checkbox. Enable if the destination alt level is vertical.
 
 > ⚠️ When a level is assigned as an alt level to any main level, the regular spawn position defined in `Header > Spawn` is suppressed - alt level entry rules take over. Mario's position is rendered in the alt level at the destination coordinates.
 
@@ -350,7 +347,7 @@ Columns visible per entry:
 <summary>Changelog</summary>
 
 ```
-2026-04-05 Added screenshots and gifs
+2026-04-05 Added screenshots and gifs; updated formatting
 2026-04-04 Initial commit
 ```
 
