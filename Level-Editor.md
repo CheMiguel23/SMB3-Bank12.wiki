@@ -197,7 +197,7 @@ At the bottom of the Inspector, two buttons mirror the Move to Back / Move to Fr
 **Objects** may additionally expose:
 
 - `Variants` dropdown - available on some enemies, allows swapping the selected entry with another from the same family (e.g. swap Green Troopa for any other Troopa).
-- Special parameters — a small number of non-enemy objects expose highly specific additional fields. See individual object pages for details.
+- Special parameters - a small number of non-enemy objects expose highly specific additional fields. See individual object pages for details.
 <!-- expand later -->
 
 ---
@@ -305,8 +305,30 @@ Each card contains:
 
 Cards can be removed via the × button in the top-right corner of each card.
 
-> 💡 **Auto-sync:** If a pipe or door is moved from one screen to another, and a card exists with a matching index for that screen, the junction index updates automatically. If multiple pipes or cards are present on the same screen, auto-sync may fail — verify and correct manually.
+> 💡 **Auto-sync:** If a pipe or door is moved from one screen to another, and a card exists with a matching index for that screen, the junction index updates automatically. If multiple pipes or cards are present on the same screen, auto-sync may fail - verify and correct manually.
 
+### Entries
+
+A full list of every entry placed on the current level, organized by screen.
+
+A filter field at the top allows searching by name or type.
+
+**Tree structure:** each screen appears as a root node, with its entries listed beneath in the following format:
+
+`[Type] Name X: column, Y: row`
+
+Columns visible per entry:
+
+- `View` - checkbox to toggle visibility. Hidden entries can be unhidden from here.
+- `Lock` - checkbox to toggle lock state. Locked entries can be unlocked from here.
+
+> 💡 If you can't find or select an entry on the canvas, check here - it may be hidden or locked.
+
+**Render order** - within each screen, `Var` and `Fixed` entries are listed exactly in their render order: entries higher in the list render behind those below them. This order is independent of position and mirrors what you control with Move to Back / Move to Front on the canvas.
+
+`Object` entries are always listed last within each screen and maintain their own order among themselves.
+
+**Selection sync** - clicking an entry selects it on the canvas. Double-clicking selects it and moves the canvas to that screen. Entries selected on the canvas are highlighted here as well.
 
 ----
 
