@@ -13,4 +13,4 @@
 - [🗺️ World Map Editor](World-Map-Editor)
 - [🖼️ Graphics Editor](Graphics-Editor)
 - 📝 Text Editor
-- 🎨 Palette Editor
+- [🎨 Palette Editor](Palette-Editor)
