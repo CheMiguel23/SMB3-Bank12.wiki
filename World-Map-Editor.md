@@ -94,40 +94,52 @@ Right panel consists of:
 - [`Map Objects`](#map-objects) - Object placement and airship route settings.
 - [`Entries`](#entries) - List of all placed nodes.
 
+---
+
 ### Inspector
 
 Behavior depends on what is currently selected on the canvas:
 
-- **Tile selected** (yellow border) - shows the tile name only.
-- **Node selected** (green, orange or grey border) - shows full node fields, described below.
-- **Object selected** (purple border) - the `Map Objects` panel opens instead automatically.
+- **Tile selected** (yellow border) - Shows the tile name only.
+- **Node selected** (green, orange, or grey border) - Shows full node fields, described below.
+- **Object selected** (purple border) - The `Map Objects` panel opens automatically.
+
+> ℹ️ All node types share the following base fields: `Type`, `Screen`, `Y`, and `X`. These are not repeated in each node section below. All additional fields listed per node type appear beneath these.
+
+---
+
+#### Skip Node
+
+The default type assigned when a new node is added. Has no level assignment or special behavior. Only the base fields are active - all other fields are disabled.
+
+---
+
+#### No Level Node
+
+Identical to Skip in the editor - only base fields are active. The ROM handles Skip and No Level differently internally, but for editing purposes they behave the same way.
 
 ---
 
 #### Normal Node
 
-Defines an enterable level or a Hammer Bro encounter, depending on the underlying tile or object.
+Defines an enterable level or a Hammer Bro encounter, depending on the underlying tile.
 
 - If placed on an **enterable tile** - the node loads a level when the player enters it.
 - If placed on a **non-enterable tile** - the node defines the level used for a Hammer Bro encounter.
 
 > ℹ️ Enterable tiles are those from the first quadrant of the Palette (0-quadrant), starting from `0x03 Level Panel 1`. These tiles also have a **flip effect** when the level is completed - the flipped tile can be previewed in the **Tile Events** window (`Tile Events...` button below the World Tree) > M/L Overlay Tiles section. This flip is not yet editable in the editor.
 
-**Inspector fields (top to bottom):**
+**Additional fields:**
 
-- `Type` - Node type.
-- `Screen` - Screen where the node is located.
-- `Y` - Tile row.
-- `X` - Tile column.
-- `Tileset` - Always disabled - derived automatically from the assigned level. The editor keeps this in sync with the level's actual tileset.
+- `Tileset` - Always disabled - derived automatically from the assigned level and kept in sync by the editor.
 - `Layout` - The level assigned to this node. Dropdown lists all levels including unassigned.
-- `Object Ptr` - Pointer in the object bank used for this level's objects.
+- `Object Ptr` - Pointer to the object bank used for this level's objects.
 - `Sync` - When checked, `Object Ptr` is automatically synced to match the assigned `Layout` and cannot be edited manually.
 
 **Layout assignment:**
 
 Clicking the `Layout` dropdown shows all levels in the project, including unassigned ones. When a level is reassigned to a different node:
-- The newly assigned level (and its alt family) moves to the corresponding world branch in the World Tree.
+- The newly assigned level (and its alt family) moves to the corresponding world branch in the Level Tree.
 - If the swapped-out level is not assigned to any other node, it is moved to Unassigned Levels along with its alt family.
 
 Multiple nodes can share the same Layout - this is common in the vanilla game for Hammer Bro encounters that reuse the same single-screen level. During ROM building, identical levels are encoded only once (verified by hash), so shared layouts save memory rather than duplicating data.
@@ -138,7 +150,53 @@ Levels and their objects are stored in separate memory banks. `Object Ptr` expli
 
 In practice, if a level was designed with specific objects in mind, the user can select the matching level by name from the `Object Ptr` dropdown - or simply check `Sync` to have the editor keep them in sync automatically.
 
+> 💡 `Open Level` - Opens the level currently assigned in `Layout` in a new tab.
 
+---
+
+#### Toad House Node
+
+Defines a Toad House location. Layout is limited to levels marked as special - a level is considered special when its `Level Tileset` is set to `7: Toad House` in the Header. Special levels do not appear in normal node Layout dropdowns.
+
+**Additional fields:**
+
+- `Layout` - Dropdown listing all special (Toad House) levels in the project.
+- `Reward` - The item reward given to the player upon completing the Toad House.
+
+Available rewards:
+
+| Reward | Contents |
+|---|---|
+| `Frog Suit` | 100% Frog Suit |
+| `Tanooki Suit` | 100% Tanooki Suit |
+| `Hammer Suit` | 100% Hammer Suit |
+| `Random Super Suit` | Frog Suit 37.5% · Tanooki Suit 31.25% · Hammer Suit 31.25% |
+| `Random Basic Item` | Super Mushroom 37.5% · Fire Flower 31.25% · Super Leaf 31.25% |
+| `Random Frog/Fire/Leaf` | Frog Suit 37.5% · Fire Flower 31.25% · Super Leaf 31.25% |
+| `Random Tanooki/Fire/Leaf` | Tanooki Suit 37.5% · Fire Flower 31.25% · Super Leaf 31.25% |
+
+> 💡 `Open Level` - Opens the currently assigned Toad House level in a new tab.
+
+---
+
+#### Game Node
+
+Defines a mini-game location - Spade Panel or N-Spade card game.
+
+**Additional fields:**
+
+- `Bonus Game` - The mini-game type.
+- `Host` - The host character for the game.
+- `Intro Room` - How the intro room is rendered (e.g. typical, no table, empty).
+
+> ⚠️ The vanilla ROM exposes several options for `Bonus Game` and `Host`, but most are unfinished and broken in the original game. Only the following are functional:
+
+| Field | Working options |
+|---|---|
+| `Bonus Game` | `Spade` (roulette) · `N-Spade` (card game) |
+| `Host` | `Toad` |
+
+> ℹ️ A `Prize` field is exposed because the vanilla ROM carries this data, but it has no effect in-game and will be removed in a future version of Bank12.
 
 ----
 
