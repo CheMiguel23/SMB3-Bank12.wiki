@@ -6,13 +6,13 @@
 
 The Level Editor is the main workspace for building and editing SMB3 rooms. It consists of:
 
-1. `Level Tree` - Allows you to see all levels in the project and open them.
-2. `Canvas Toolbar` - Canvas settings and preferences.
-3. `Canvas` - A main working space and representation of the currently selected level.
-4. `Palette` - Allows you to select entries to place on the canvas.
-5. `Right Panel` - Contains 4 tabs: level-wide settings `Header`, selected-entry `Inspector`, room links / `Junctions`, and list of placed `Entries`.
+1. [`Level Tree`](#level-tree) - Allows you to see all levels in the project and open them.
+2. [`Canvas Toolbar`](#canvas-toolbar) - Canvas settings and preferences.
+3. [`Level Canvas`](#canvas) - A main working space and representation of the currently selected level.
+4. [`Palette`](#palette) - Allows you to select entries to place on the canvas.
+5. [`Right Panel`](#right-panel) - Contains 4 tabs: level-wide settings [`Header`](#header), selected-entry [`Inspector`](#inspector), room links / [`Junctions`](#junctions), and list of placed [`Entries`](#entries).
 
-> 💡 **Tip:** Use Alt+1 for quick access!
+> 💡 **Tip:** Use Alt+1 for quick access to the editor!
 
 ## Level Tree
 
@@ -71,3 +71,35 @@ Available controls from left to right:
 - `Zoom` - Allows you to control the zoom level, including by entering a value manually.
 
 > ⚠️ **Important:** Some `objects`, e.g. all types of `Cannon fire`, are not rendered and are represented as a solid red tile. Turning `Overlays` off will hide them completely from the canvas.
+
+## Level Canvas
+
+Your main working area for editing rooms. `Generators` and `Objects` are placed and arranged here to build the level layout.
+
+> ⚠️ **Important:** Glossary used throughout this wiki:
+- `Var` means variable generator. These entries have extra parameters, and many of them are resizable in the editor. Ground runs, rectangles, slopes, pipes, and other shape-driven terrain pieces often live here. In the `Inspector`, a `Var` entry can expose width, height, or other generator parameters.
+- `Fixed` means fixed generator. These are still layout-side entries, but they place a predefined structure with no user-editable size parameters.
+- `Objects` use object-specific fields instead of generator parameters (mostly enemies).
+- `Entries` - any of the type above.
+
+Available controls:
+
+- Multi-select via Ctrl+Click or by drawing a bounding box.
+- `Pan` using the middle mouse button, scrollbars, or the mouse wheel.
+  - Default: scroll horizontally. Hold Shift + mouse wheel to scroll vertically. Can be changed in `Settings`.
+- `Zoom` using Ctrl+mouse wheel. Scroll direction can be inverted in `Settings`.
+- `Drag and Drop` any entry on the canvas to reposition it.
+- `Move` selected entry one tile at a time using arrow keys, or 4 tiles at a time using Ctrl+arrow keys.
+- `Copy` via Ctrl+C or right-click > Copy. `Paste` via Ctrl+V at the current mouse position.
+- `Duplicate` selected entry instantly via Ctrl+D.
+- `Delete` via Del key or right-click > Delete.
+- `Flip Horizontal` via H key. `Flip Vertical` via V key.
+- `Move to Back` via Ctrl+[ or `Move to Front` via Ctrl+].
+- `Var` generators can be resized by dragging their resize handles- the control points on the middle of each side of the bounding box.
+
+> 💡 **Tip:** All shortcuts can be modified in `Settings`.
+
+The right-click context menu also includes:
+
+- `Delete all of type` - Removes ALL instances of that entry from the level.
+- `Save as Prefab` - Saves the selected entries as a custom prefab (more [details below](#prefabs)).
