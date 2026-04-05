@@ -211,6 +211,98 @@ Defines a mini-game location - Spade Panel or N-Spade card game.
 
 > ℹ️ A `Prize` field is exposed because the vanilla ROM carries this data, but it has no effect in-game and will be removed in a future version of Bank12.
 
+### Properties
+
+World-wide settings for the currently open world map, organized into sections.
+
+---
+
+**World**
+
+- `World` - Displays the current world name.
+- `World Start Row` - The row where Mario starts on the map. X position is always 2.
+- `Screens` - Number of screens in the world.
+
+---
+
+**Scroll**
+
+Controls how the camera behaves as Mario moves across the map.
+
+| Option | Description |
+|---|---|
+| `No Pan` | The map never scrolls regardless of screen count. Movement between screens uses world pipes instead. If a path leads to the edge of the current screen, Mario wraps around - but the layout underneath will be from the next screen, which is not visible. This is unintended behavior; use freely but expect edge cases. |
+| `1 Screen`, `2 Screens`, `3 Screens`, `4 Screens` | Camera pans as Mario moves. Select based on actual screen count. |
+
+> 💡 World 8 in the vanilla game uses `No Pan` with 4 screens as an example of the pipes-based navigation approach.
+
+---
+
+**Visuals**
+
+- `Tile Palette` - Background palette set index. Controls the color of map tiles and nodes.
+- `Obj Palette` - Palette applied to map objects (defined in the `Map Objects` tab). Not related to level objects.
+
+---
+
+**Editor**
+
+- `Map Objects` - When unchecked, map object renders are replaced with a purple diamond marker positioned slightly above the center of the tile, so it doesn't overlap node markers. Does not affect gameplay.
+- `Fill Tile` - When enabled, overrides the default fill tile (`0x42 Plain Ground`) placed when a tile is moved or deleted. Select any tile ID as the replacement.
+
+---
+
+**White House Reward**
+
+All White Toad Houses spawned within the same world share a single reward defined here. The list is different from regular Toad House rewards.
+
+---
+
+**Init Index**
+
+Four spinboxes `[0]`–`[3]` defining node offsets per screen. `[0]` is always 0. Each subsequent value equals the previous value plus the number of nodes on the preceding screen.
+
+These values are tracked and updated automatically by the editor whenever nodes are added, removed, or moved between screens.
+
+> ⚠️ A `Manual Init Index` checkbox allows overriding these values directly. Incorrect values that do not match actual node counts will most likely cause incorrect game behavior.
+
+---
+
+**Boom Boom Effects**
+
+Each world map supports up to 4 unique Boom Boom effects. Effects are tracked automatically - the editor scans all levels assigned to the current map, detects Boom Boom objects, and manages the effect list accordingly.
+
+**How effects are assigned:**
+
+Boom Boom objects (both variants) expose two additional fields in the Level Editor 
+Inspector:
+- `Y Pos` - Minor positional effect.
+- `X Pos` - The effect ordinal. Options: `No Effect`, `Effect 1`, `Effect 2`, `Effect 3`, `Effect 4`.
+
+When `No Effect` is selected and the level is assigned to the current map, an info message appears in the Boom Boom Effects section noting how many Boom Boom sources have no effect ordinal set. This is not an error - just a reminder.
+
+When an effect ordinal (1–4) is assigned, the effect appears in the list as:
+
+`Effect # (S# X# Y#)` - effect number and the world map position where this Boom Boom is located.
+
+**Multiple Boom Booms sharing the same effect:**
+
+Multiple Boom Boom objects can share the same effect ordinal. This is valid - they will all trigger the same effect. Since each effect can only trigger once, any subsequent Boom Boom triggering the same effect will do nothing.
+
+When multiple Boom Booms share an effect, the location is hidden from the list and replaced with an info message listing all positions and noting that they share the same effect.
+
+**Effect dropdown:**
+
+Below each effect entry, a dropdown defines which tile on the map is affected. Options include `(none)` to disable the effect, plus any eligible tiles currently placed on the map.
+
+In the vanilla game, eligible tiles are:
+- 3 lock tiles - replaced with a path tile when triggered.
+- A vertical river tile - replaced with a bridge tile when triggered.
+
+Any of these tiles placed on the map are automatically added to the dropdown. The tile replacement rules (which tile, replaced with what) can be edited in the **Tile Events** window under the `Removable Tiles` section.
+
+> 💡 `Open Level` button next to each effect - opens the level containing the Boom Boom object assigned to that effect in a new tab.
+
 ----
 
 <details>
