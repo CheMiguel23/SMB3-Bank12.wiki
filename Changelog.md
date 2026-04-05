@@ -11,6 +11,7 @@
   - If a main assigned level is deleted and it has an alt, the first alt is promoted into its place.
   - Any world-map and object-source references to the deleted level are cleared automatically to avoid broken references.
   - Enabled selection box for vars/fixed when "Overlay" toggle is off
+  - Level editor canvas context menus now show shortcut hints for Cut, Copy, Paste, Duplicate, and Delete, and those hints stay in sync with custom keybindings.
 - Main application
   - Opening or creating a project from the hub now fully resets the current editor session first, so it behaves like a fresh app start into the new project. This clears open tabs and project-scoped UI state, flushes pending saves from the previous project, and prevents stale level/world map state from leaking across project switches.
 
