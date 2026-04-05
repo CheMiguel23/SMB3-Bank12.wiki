@@ -52,7 +52,7 @@ Available controls from left to right:
 
 The main working area for painting tiles and placing nodes and objects.
 
-<img width="800" alt="World Map Canvas" src="placeholder"/>
+<img width="800" alt="World Map Canvas" src="https://github.com/user-attachments/assets/c4fed0ea-3d1b-4214-be5d-bee90eba570c" />
 
 **Painting tiles:**
 - Single click places one tile and deselects it.
@@ -74,7 +74,7 @@ The main working area for painting tiles and placing nodes and objects.
 
 ## World Map Palette
 
-<img width="800" alt="World Map Palette" src="placeholder"/>
+<img width="800" alt="World Map Palette" src="https://github.com/user-attachments/assets/3b0161e0-59a4-470b-adca-9dcffe31c788" />
 
 The Palette provides access to all placeable map tiles, organized into 3 tabs:
 - `All` - All available tiles, organized into 4 sections mirroring the ROM's sub-palette encoding. There are no strict rules for which section belongs to 
@@ -98,10 +98,15 @@ Right panel consists of:
 
 ### Inspector
 
+<table align="right"><tr><td align="center">
+<img width="400" alt="Inspector view when a tile is selected" src="https://github.com/user-attachments/assets/d553ca82-a189-433c-b652-2a9c0e8d64c3"/>
+<br/><sub>Inspector view when a tile is selected</sub>
+</td></tr></table>
+
 Behavior depends on what is currently selected on the canvas:
 
 - **Tile selected** (yellow border) - Shows the tile name only.
-- **Node selected** (green, orange, or grey border) - Shows full node fields, described below.
+- **Node selected** (green, orange, or grey border - same color as the node marker) - Shows full node fields, described below.
 - **Object selected** (purple border) - The `Map Objects` panel opens automatically.
 
 > ℹ️ All node types share the following base fields: `Type`, `Screen`, `Y`, and `X`. These are not repeated in each node section below. All additional fields listed per node type appear beneath these.
@@ -121,6 +126,11 @@ Identical to Skip in the editor - only base fields are active. The ROM handles S
 ---
 
 #### Normal Node
+
+<table align="right"><tr><td align="center">
+<img width="400" alt="Inspector view when a normal node is selected" src="https://github.com/user-attachments/assets/2cab15ea-e120-47e6-9f7e-d09b5c0ec3ac"/>
+<br/><sub>Inspector view when a normal node is selected</sub>
+</td></tr></table>
 
 Defines an enterable level or a Hammer Bro encounter, depending on the underlying tile.
 
@@ -155,6 +165,11 @@ In practice, if a level was designed with specific objects in mind, the user can
 ---
 
 #### Toad House Node
+
+<table align="right"><tr><td align="center">
+<img width="400" alt="Inspector view when a Toad House node is selected,<br>showcasing available reward options" src="https://github.com/user-attachments/assets/14bdc764-606e-41ba-a7e7-278c7cdc9714"/>
+<br/><sub>Inspector view when a Toad House node is selected,<br>showcasing available reward options</sub>
+</td></tr></table>
 
 Defines a Toad House location. Layout is limited to levels marked as special - a level is considered special when its `Level Tileset` is set to `7: Toad House` in the Header. Special levels do not appear in normal node Layout dropdowns.
 
