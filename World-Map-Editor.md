@@ -86,6 +86,60 @@ A filter field above the tabs allows searching tiles by name or ID. Not all tile
 
 > ℹ️ The Palette contains tiles only. Nodes and objects are added and managed through their respective panels - [`Entries`](#entries) and [`Map Objects`](#map-objects).
 
+## Right Panel
+
+Right panel consists of:
+- [`Inspector`](#inspector) - Shows information about the selected element on the canvas.
+- [`Properties`](#properties) - World-wide settings and Boom Boom effects.
+- [`Map Objects`](#map-objects) - Object placement and airship route settings.
+- [`Entries`](#entries) - List of all placed nodes.
+
+### Inspector
+
+Behavior depends on what is currently selected on the canvas:
+
+- **Tile selected** (yellow border) - shows the tile name only.
+- **Node selected** (green, orange or grey border) - shows full node fields, described below.
+- **Object selected** (purple border) - the `Map Objects` panel opens instead automatically.
+
+---
+
+#### Normal Node
+
+Defines an enterable level or a Hammer Bro encounter, depending on the underlying tile or object.
+
+- If placed on an **enterable tile** - the node loads a level when the player enters it.
+- If placed on a **non-enterable tile** - the node defines the level used for a Hammer Bro encounter.
+
+> ℹ️ Enterable tiles are those from the first quadrant of the Palette (0-quadrant), starting from `0x03 Level Panel 1`. These tiles also have a **flip effect** when the level is completed - the flipped tile can be previewed in the **Tile Events** window (`Tile Events...` button below the World Tree) > M/L Overlay Tiles section. This flip is not yet editable in the editor.
+
+**Inspector fields (top to bottom):**
+
+- `Type` - Node type.
+- `Screen` - Screen where the node is located.
+- `Y` - Tile row.
+- `X` - Tile column.
+- `Tileset` - Always disabled - derived automatically from the assigned level. The editor keeps this in sync with the level's actual tileset.
+- `Layout` - The level assigned to this node. Dropdown lists all levels including unassigned.
+- `Object Ptr` - Pointer in the object bank used for this level's objects.
+- `Sync` - When checked, `Object Ptr` is automatically synced to match the assigned `Layout` and cannot be edited manually.
+
+**Layout assignment:**
+
+Clicking the `Layout` dropdown shows all levels in the project, including unassigned ones. When a level is reassigned to a different node:
+- The newly assigned level (and its alt family) moves to the corresponding world branch in the World Tree.
+- If the swapped-out level is not assigned to any other node, it is moved to Unassigned Levels along with its alt family.
+
+Multiple nodes can share the same Layout - this is common in the vanilla game for Hammer Bro encounters that reuse the same single-screen level. During ROM building, identical levels are encoded only once (verified by hash), so shared layouts save memory rather than duplicating data.
+
+**Layout and Object Ptr:**
+
+Levels and their objects are stored in separate memory banks. `Object Ptr` explicitly points to the memory location of the object data for this level. Like layouts, object pointers are frequently reused across nodes in the vanilla game.
+
+In practice, if a level was designed with specific objects in mind, the user can select the matching level by name from the `Object Ptr` dropdown - or simply check `Sync` to have the editor keep them in sync automatically.
+
+
+
 ----
 
 <details>
