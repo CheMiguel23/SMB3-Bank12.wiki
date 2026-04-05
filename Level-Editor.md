@@ -171,25 +171,27 @@ Right panel consists of:
 
 ### Inspector
 
+<table align="right"><tr><td align="center">
+<img width="350" alt="Inspector main fields in action" src="https://github.com/user-attachments/assets/bccf1e53-9d77-4680-90ff-bc9c71e31878"/>
+<br/><sub>Inspector main fields in action</sub>
+</td></tr></table>
+
+
 Displays fields for the currently selected entry on the canvas. Empty when nothing 
 is selected.
 
 Fields shown for all entry types:
 
-| Field | Description |
-|---|---|
-| `Type` | Entry type: `Var`, `Fixed`, or `Object`. |
-| `ID` | Internal entry ID. |
-| `Name` | Display name, without ID. |
-| `X` | Absolute tile column (spinbox). |
-| `Y` | Tile row from the top of the level (spinbox). 0 is the top row, 26 is the bottom - valid for regular horizontal levels. Vertical levels follow different logic. |
+`Type` - Entry type: `Var`, `Fixed`, or `Object`.
+`ID` - Internal entry ID.
+`Name` - Display name, without ID.
+`X` - Absolute tile column (spinbox).
+`Y` - Tile row from the top of the level (spinbox). 0 is the top row, 26 is the bottom - valid for regular horizontal levels. Vertical levels follow different logic.
 
 `Var` generators also expose:
 
-| Field | Range | Description |
-|---|---|---|
-| `Height` | 0–15 | Generator height in tiles. |
-| `Width` | 0–255 | Generator width in tiles. Maximum is 255 (16 screens × 16 columns). |
+`Height` - Generator height in tiles.
+`Width` - Generator width in tiles. Maximum is 255 (16 screens × 16 columns).
 
 `Fixed` generators have no additional parameters beyond coordinates.
 
@@ -197,7 +199,7 @@ At the bottom of the Inspector, two buttons mirror the Move to Back / Move to Fr
 
 **Objects** may additionally expose:
 
-- `Variants` dropdown - Available on some enemies, allows swapping the selected entry with another from the same family (e.g. swap Green Troopa for any other Troopa).
+- `Variants` dropdown - Available on some enemies, allows swapping the selected entry with another from the same family (e.g. swap Green Troopa for a red Troopa).
 - Special parameters - A small number of non-enemy objects expose highly specific additional fields. See individual object pages for details.
 <!-- expand later -->
 
