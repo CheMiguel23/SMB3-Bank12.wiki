@@ -2,7 +2,7 @@
 
 # Overview
 
-<img width="800" alt="Graphics Editor" src="placeholder"/>
+<img width="800" alt="Graphics Editor" src="https://github.com/user-attachments/assets/acd05829-e959-45c6-a60a-692023f5e2b2" />
 
 The Graphics Editor is the main workspace for editing the visual assets of the project. It operates in three modes, switched via the three buttons at the top of the center panel:
 
@@ -21,8 +21,6 @@ The Graphics Editor is the main workspace for editing the visual assets of the p
 
 
 ## Metatiles
-
-<img width="800" alt="Metatiles mode" src="placeholder"/>
 
 Edit the pixel art and tile composition of metatiles. A metatile is a 2×2 arrangement of 4 tiles used as the base building block for level layouts.
 
@@ -54,6 +52,11 @@ When a generator is selected in the tree, its corresponding metatile is highligh
 ---
 
 ### Editing a Metatile
+
+<table align="right"><tr><td align="center">
+<img width="350" alt="Metatiles Right panel - enlarged metatile + dissected view" src="https://github.com/user-attachments/assets/27b635f4-2a27-4f7f-9084-e0c56894a30b"/>
+<br/><sub>Metatiles Right panel - enlarged metatile + dissected view</sub>
+</td></tr></table>
 
 Selecting a metatile in the tree opens its details in the right panel:
 
@@ -91,7 +94,8 @@ Each quadrant displays the tile graphic and its hex index. Click any quadrant to
 
 ## Objects
 
-<img width="800" alt="Objects mode" src="placeholder"/>
+<img width="800" alt="Objects editor" src="https://github.com/user-attachments/assets/472d0436-d573-444a-bcde-43b2cbd01195" />
+
 
 Edit individual tiles that form in-game objects and characters. Objects are assembled from individual tiles. Clicking any tile within the assembled view selects it for editing.
 
@@ -155,7 +159,8 @@ Left-click draws the selected color. Right-click paints transparent. The first c
 
 ## Tiles
 
-<img width="800" alt="Tiles mode" src="placeholder"/>
+<img width="800" alt="Tiles editor" src="https://github.com/user-attachments/assets/2fef3f99-71a4-46a0-8186-dabc77271801" />
+
 
 Edit raw tile banks directly. Tiles are the base graphic units that metatiles and objects are assembled from.
 
@@ -163,7 +168,7 @@ Edit raw tile banks directly. Tiles are the base graphic units that metatiles an
 
 ### Tree
 
-A flat list of all tile banks in the project — 128 banks in total (`0x00`–`0x7F`). Four banks are animated - `0x60`, `0x62`, `0x64`, `0x66` - and cycle between each other continuously. Animation cannot be disabled and is always live in the center panel.
+A flat list of all tile banks in the project — 128 CHR banks in total (`0x00`–`0x7F`). Four banks are animated - `0x60`, `0x62`, `0x64`, `0x66` - and cycle between each other continuously. Animation cannot be disabled and is always live in the center panel.
 
 > ℹ️ Animation controls and settings will be added in a future version.
 
