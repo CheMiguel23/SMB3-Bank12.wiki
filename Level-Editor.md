@@ -1,4 +1,4 @@
-> Last updated: 2026-04-04
+> Last updated: 2026-04-05
 
 # Overview
 
@@ -207,46 +207,41 @@ At the bottom of the Inspector, two buttons mirror the Move to Back / Move to Fr
 
 ### Header
 
+<table align="right"><tr><td align="center">
+<img width="350" alt="Header panel" src="https://github.com/user-attachments/assets/45b25285-9c71-4741-9f2b-173e8bc78c2f"/>
+<br/><sub>Header panel</sub>
+</td></tr></table>
+
 Level-wide settings, organized into sections.
 
 **Identity**
 
-| Field | Description |
-|---|---|
-| `Level Tileset` | Defines the level's rendering tileset - determines which `Var` and `Fixed` entries are available and which bank the level is stored in. |
-| `Sub-level Tileset` | Same as above, applied to the level's alt (sub) levels. |
+`Level Tileset` - Defines the level's rendering tileset - determines which `Var` and `Fixed` entries are available and which bank the level is stored in.
+`Sub-level Tileset` - Same as above, applied to the level's alt (sub) levels.
 
 **Atmosphere**
 
-| Field | Options | Description |
-|---|---|---|
-| `Music` | 11 options | Background music track. |
-| `Time` | 200, 300, 400, ∞ | Time limit for the level. |
+`Music` - Background music track.
+`Time` - Time limit for the level.
 
 **Layout**
 
-| Field | Options | Description |
-|---|---|---|
-| `Scrolling` | Lock (low), Follows, Free | Controls vertical camera behavior. **Lock (low):** camera stays locked to rows 15–26, follows the player up only if they climb above row 15. **Free:** camera always follows vertically. **Lock:** camera never follows above row 15. |
-| `Vertical` | Checkbox | Defines the level's orientation. Changes Y coordinate logic throughout. |
+`Scrolling` - Controls vertical camera behavior. **Lock (low):** camera stays locked to rows 15–26, follows the player up only if they climb above row 15. **Free:** camera always follows vertically. **Lock:** camera never follows above row 15.
+`Vertical` - Defines the level's orientation. Changes Y coordinate logic throughout.
 
 **Visuals**
 
-| Field | Options | Description |
-|---|---|---|
-| `BG Tiles` | 0-22 | Background tile art. Entries compatible with the current tileset are marked. Others can still be selected. |
-| `BG Colors` | 0–7 (8 options) | Color applied to background tiles. |
-| `Sprite Colors` | 8–11 (4 options) | Color palette applied to enemies and objects. |
+`BG Tiles` - Background tile art. Entries compatible with the current tileset are marked. Others can still be selected.
+`BG Colors` - Color applied to background tiles.
+`Sprite Colors` - Color palette applied to enemies and objects.
 
 **Spawn**
 
 Defines where Mario (or Luigi - co-op is real) enters the level. Applies to the first screen. Not applicable to alt levels unless the alt level is started as a main level.
 
-| Field | Options | Description |
-|---|---|---|
-| `Entry` | 8 options | Entry animation played when the level starts. Not used when the level is entered as an alt level. |
-| `Spawn Height` | 8 options | Row on which the player spawns. |
-| `Spawn Side` | 4 options | Column from which the player enters. |
+`Entry` - Entry animation played when the level starts. Not used when the level is entered as an alt level.
+`Spawn Height` - Row on which the player spawns.
+`Spawn Side` - Column from which the player enters.
 
 > 💡 You can also drag and drop the player spawn marker directly on the canvas to set the entry position visually.
 
@@ -257,10 +252,8 @@ Defines where Mario (or Luigi - co-op is real) enters the level. Applies to the 
 
 **Bonus**
 
-| Field | Description |
-|---|---|
-| `White Toad House` | When enabled, a `Bonus Controller (0xD4)` object is automatically placed on the canvas. All bonus settings are managed from this section - the object itself has no additional Inspector fields. |
-| `Required Coins` | Number of coins that must be collected in the level to spawn the White Toad House on the world map after completion. |
+`White Toad House` - When enabled, a `Bonus Controller (0xD4)` object is automatically placed on the canvas. All bonus settings are managed from this section - the object itself has no additional Inspector fields.
+`Required Coins` - Number of coins that must be collected in the level to spawn the White Toad House on the world map after completion.
 
 ### Junctions
 
@@ -285,6 +278,19 @@ Shows the alt level currently assigned to this level.
 > 💡 When an alt level is assigned, `Sub-level Tileset` in the `Header` is automatically updated to match the alt level's tileset. A warning is shown if the two tilesets mismatch.
 
 #### Junction Cards
+
+<table><tr><td align="center">
+<img width="800" alt="Main Level Junction" src="https://github.com/user-attachments/assets/65a0aab5-eee7-4eb3-b9a9-ee8a7d53ba8a"/>
+<br/><sub>
+  Main level — 🔴 Junction 0 (screen 0) and its settings · 🔵 Junction 3 (screen 3) and its settings · 🟢 Alt level tab and Sub Level relationship
+</sub>
+</td></tr>
+<tr><td align="center">
+<img width="800" alt="Alt Level Junction" src="https://github.com/user-attachments/assets/82c3cd4b-dc15-4eb7-b291-afd7159cd45e"/>
+<br/><sub>
+  Alt level — 🔴 Junction 0 entry and Mario's spawn (J0 · Door) · 🔵 Junction 3 entry and Mario's spawn (J3 · Up ↑)
+</sub>
+</td></tr></table>
 
 Cards define how entry points (pipes and doors) on the main level connect to landing positions in the alt level.
 
@@ -311,6 +317,11 @@ Cards can be removed via the × button in the top-right corner of each card.
 > 💡 **Auto-sync:** If a pipe or door is moved from one screen to another, and a card exists with a matching index for that screen, the junction index updates automatically. If multiple pipes or cards are present on the same screen, auto-sync may fail - verify and correct manually.
 
 ### Entries
+
+<table align="right"><tr><td align="center">
+<img width="350" alt="Entries panel" src="https://github.com/user-attachments/assets/9f8a7ced-9486-444a-83aa-bb2a97f4d5f5"/>
+<br/><sub>Entries panel</sub>
+</td></tr></table>
 
 A full list of every entry placed on the current level, organized by screen.
 
@@ -339,6 +350,7 @@ Columns visible per entry:
 <summary>Changelog</summary>
 
 ```
+2026-04-05 Added screenshots and gifs
 2026-04-04 Initial commit
 ```
 
