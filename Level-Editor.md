@@ -77,6 +77,8 @@ Available controls from left to right:
 
 Your main working area for editing rooms. `Generators` and `Objects` are placed and arranged here to build the level layout.
 
+> 💡 **Tabs:** The editor supports multiple open levels at once. Tabs can be rearranged, and closed via Ctrl+W, middle-click, or the × button. Tab names mirror the level name.
+
 <img width="800" alt="Anim+P-Switch" src="https://github.com/user-attachments/assets/e50af3ed-cab2-4334-9490-f4b78c2906cd"/>
 
 > ℹ️ **Info:** Glossary used throughout this wiki:
@@ -256,6 +258,54 @@ Defines where Mario (or Luigi - co-op is real) enters the level. Applies to the 
 |---|---|
 | `White Toad House` | When enabled, a `Bonus Controller (0xD4)` object is automatically placed on the canvas. All bonus settings are managed from this section - the object itself has no additional Inspector fields. |
 | `Required Coins` | Number of coins that must be collected in the level to spawn the White Toad House on the world map after completion. |
+
+### Junctions
+
+Manages the alt level assignment and defines how entries (pipes, doors) connect the current level to its alt level. For a full guide on creating alt levels and map exits, see [Alt Levels (page doesn't exist yet)](Alt-Levels).
+
+> ⚠️ **Important:** Alt levels are not the same as Common Exit rooms or Big `[?] Block` rooms - they don't require separate assignment but still require defining junction rules which are exposed on cards described below.
+
+#### Sub Level
+
+Shows the alt level currently assigned to this level.
+
+**If no alt level is assigned:**
+`Relationship` displays `None`. One button is available:
+- `Assign...` - Opens a list of all levels in the Level Tree. Click any level and confirm to assign it as the alt level.
+
+**If an alt level is assigned:**
+`Relationship` displays the alt level's name. Three buttons are available:
+- `Open Linked` - Opens the alt level in a new tab.
+- `Assign...` - Replaces the current alt level with a newly selected one.
+- `Remove` - Unlinks the alt level.
+
+> 💡 When an alt level is assigned, `Sub-level Tileset` in the `Header` is automatically updated to match the alt level's tileset. A warning is shown if the two tilesets mismatch.
+
+#### Junction Cards
+
+Cards define how entry points (pipes and doors) on the main level connect to landing positions in the alt level.
+
+> ⚠️ Placing a pipe or door on the canvas does **not** automatically create a junction card. Cards must be added manually using the **+ Add Junction** button at the bottom of the panel.
+
+A level can have up to **16 junction cards** - one per screen. All entry points on the same screen share the same card.
+
+Each card contains:
+
+| Field | Description |
+|---|---|
+| `Junction Name` | Junction + screen index (e.g. Junction 3). |
+| `Index` | The screen number this junction affects. Must match the screen where the pipe or door is placed - a mismatched index will not work. |
+| `Entry Style` | Defines how Mario arrives in the alt level (e.g. up, down - simulating pipe entry). A directional hint marker is shown on Mario in the alt level. |
+| `Dest. Screen` | Screen in the alt level where Mario spawns (0–15). A warning is shown if the value exceeds the alt level's actual screen count. |
+| `Dest. Row` | Row where Mario spawns in the alt level. |
+| `Dest. Col` | Column where Mario spawns in the alt level. |
+| `Vert. Dest.` | Checkbox. Enable if the destination alt level is vertical. |
+
+> ⚠️ When a level is assigned as an alt level to any main level, the regular spawn position defined in `Header > Spawn` is suppressed - alt level entry rules take over. Mario's position is rendered in the alt level at the destination coordinates.
+
+Cards can be removed via the × button in the top-right corner of each card.
+
+> 💡 **Auto-sync:** If a pipe or door is moved from one screen to another, and a card exists with a matching index for that screen, the junction index updates automatically. If multiple pipes or cards are present on the same screen, auto-sync may fail — verify and correct manually.
 
 
 ----
