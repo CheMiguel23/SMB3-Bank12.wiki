@@ -76,7 +76,9 @@ Available controls from left to right:
 
 Your main working area for editing rooms. `Generators` and `Objects` are placed and arranged here to build the level layout.
 
-> ⚠️ **Important:** Glossary used throughout this wiki:
+<img width="800" alt="Anim+P-Switch" src="https://github.com/user-attachments/assets/e50af3ed-cab2-4334-9490-f4b78c2906cd"/>
+
+> ℹ️ **Info:** Glossary used throughout this wiki:
 - `Var` means variable generator. These entries have extra parameters, and many of them are resizable in the editor. Ground runs, rectangles, slopes, pipes, and other shape-driven terrain pieces often live here. In the `Inspector`, a `Var` entry can expose width, height, or other generator parameters.
 - `Fixed` means fixed generator. These are still layout-side entries, but they place a predefined structure with no user-editable size parameters.
 - `Objects` use object-specific fields instead of generator parameters (mostly enemies).
@@ -91,11 +93,12 @@ Available controls:
 - `Drag and Drop` any entry on the canvas to reposition it.
 - `Move` selected entry one tile at a time using arrow keys, or 4 tiles at a time using Ctrl+arrow keys.
 - `Copy` via Ctrl+C or right-click > Copy. `Paste` via Ctrl+V at the current mouse position.
+- Alt+Click an entry on the canvas to pick it up as an active placement - the same as selecting it from the `Palette`, ready to be placed anywhere on the canvas.
 - `Duplicate` selected entry instantly via Ctrl+D.
 - `Delete` via Del key or right-click > Delete.
 - `Flip Horizontal` via H key. `Flip Vertical` via V key.
-- `Move to Back` via Ctrl+[ or `Move to Front` via Ctrl+].
-- `Var` generators can be resized by dragging their resize handles- the control points on the middle of each side of the bounding box.
+- `Move to Back` via `[` or `Move to Front` via `]` (Ctrl+]/[ - to move all the way front back).
+- `Var` generators can be resized by dragging their resize handles of the bounding box.
 
 > 💡 **Tip:** All shortcuts can be modified in `Settings`.
 
@@ -103,3 +106,70 @@ The right-click context menu also includes:
 
 - `Delete all of type` - Removes ALL instances of that entry from the level.
 - `Save as Prefab` - Saves the selected entries as a custom prefab (more [details below](#prefabs)).
+- `Lock` - Prevents the entry from being selected on the canvas. 
+- `Hide` - Hides the entry from rendering on the canvas completely.
+
+> 💡 To unlock or unhide entries, use the [`Entries`](#entries) panel.
+
+### Command Palette
+
+<img width="800" alt="Level Palette" src="https://github.com/user-attachments/assets/0a6512ef-e2a0-4a69-9c27-1545000ed417" />
+
+
+Press Ctrl+Space to open a quick search field in the center of the canvas. Type to search any entry by name or ID, navigate results with arrow keys, and
+press Enter (or use mouse) to select - without ever leaving the canvas.
+
+## Level Palette
+
+<img width="800" alt="Level Palette" src="https://github.com/user-attachments/assets/83b4ea5b-001c-4b05-83d4-0247c7ff610b" />
+
+The Palette is located at the bottom of the editor and provides access to all placeable entries, organized into tabs:
+
+- `Var` - Variable generators.
+- `Fixed` - Fixed generators.
+- `Objects` - Object entries.
+- `Recent` - Your last 20 single-entry picks.
+- `Fav` - Saved favorites.
+- `Prefab` - Saved multi-entry stamps.
+
+A filter field above the tabs allows you to search entries by name or ID.
+
+To place an entry on the canvas:
+- Drag and drop from the Palette directly onto the canvas, released at the target position.
+- Or select an entry in the Palette - it becomes active for placement. Click the canvas to place it.
+- To place multiple instances, hold Shift and click the canvas repeatedly.
+- Press Esc to deselect the active entry.
+
+### Fav
+
+<table align="right"><tr><td align="center">
+<img width="350" alt="Saving and placing a prefab" src="https://github.com/user-attachments/assets/08c938bf-cfb6-4420-a1a3-f00e01388340"/>
+<br/><sub>Saving and placing a prefab</sub>
+</td></tr></table>
+
+A personal shortlist of frequently used entries. Right-click any entry in the Palette and select `Add to Favorites` to save it here. There is no limit on the number of favorites. Favorites can be removed but cannot be reordered - they appear in the order they were added.
+
+### Prefabs
+
+A prefab is a saved multi-entry stamp created from a canvas selection. When placed, Bank12 expands the saved bundle back into individual generators and objects at the new location.
+
+To save a prefab: right-click an entry on the canvas and select `Save as Prefab`, provide a name and click OK. Saved prefabs can be renamed or deleted via right-click in the `Prefab` tab.
+
+> 💡 Both `Fav` and `Prefabs` are app-level and shared across all your projects.
+
+## Right panel tabs
+
+Right panel consists of:
+- `Inspector` - empty if no entry on `Canvas` is currently selected
+- `Header` - Level-wide settings
+- `Junctions` - alt levels management
+- `Entries` - list of entries present on the level
+
+### Inspector
+
+### Header
+
+### Junctions
+
+### Entries
+
