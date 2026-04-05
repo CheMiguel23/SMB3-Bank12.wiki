@@ -288,7 +288,7 @@ Shows the alt level currently assigned to this level.
 <tr><td align="center">
 <img width="800" alt="Alt Level Junction" src="https://github.com/user-attachments/assets/82c3cd4b-dc15-4eb7-b291-afd7159cd45e"/>
 <br/><sub>
-  Alt level — 🔴 Junction 0 entry and Mario's spawn (J0 · Door) · 🔵 Junction 3 entry and Mario's spawn (J3 · Up ↑)
+  Alt level — 🔴 Junction 0 entry (screen 0) and Mario's spawn (J0 · Door) · 🔵 Junction 3 entry (screen 5) and Mario's spawn (J3 · Up ↑)
 </sub>
 </td></tr></table>
 
