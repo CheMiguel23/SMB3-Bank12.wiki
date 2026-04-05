@@ -8,7 +8,7 @@ The Level Editor is the main workspace for building and editing SMB3 rooms. It c
 
 1. [`Level Tree`](#level-tree) - Allows you to see all levels in the project and open them.
 2. [`Canvas Toolbar`](#canvas-toolbar) - Canvas settings and preferences.
-3. [`Level Canvas`](#canvas) - A main working space and representation of the currently selected level.
+3. [`Level Canvas`](#canvas) - The main working space and representation of the currently selected level.
 4. [`Palette`](#palette) - Allows you to select entries to place on the canvas.
 5. [`Right Panel`](#right-panel) - Contains 4 tabs: level-wide settings [`Header`](#header), selected-entry [`Inspector`](#inspector), room links / [`Junctions`](#junctions), and list of placed [`Entries`](#entries).
 
@@ -20,15 +20,15 @@ The Level Editor is the main workspace for building and editing SMB3 rooms. It c
 
 Level Tree is a list of all rooms available in the project, including:
 
-- `World-slot levels` - Normal rows tied to a world `normal nodes` and slot index, e.g. `W1_03`.
+- `World-slot levels` - Normal rows tied to a world `normal nodes`, e.g. `W1_03`.
 - `Alt rooms` - Linked child rooms in the same family, e.g. `W1_03 [d1]`.
 - `Common Levels` - Shared rooms used by the game in many places, such as Generic Exit rooms, Big `[?] Block` bonus rooms, Coin Ship rooms, White Toad House rooms, Warp Whistle House rooms, and airship room families.
 - `Unassigned Levels` - Project-owned rooms not bound to a world slot and therefore don't take any bank memory, meaning you can store as many as you want and swap levels freely! See the [Memory Management](Memory-Management) page for more info.
 
 Level Tree context menu includes:
-- `Rename` - change the visible name of the room
-- `Unassign` - available for world-map root levels and removes the selected world-map assignment without deleting the level. The level then appears under Unassigned Levels.
-- `Delete` - available for world-map and unassigned levels, including alt levels.
+- `Rename` - Change the visible name of the room
+- `Unassign` - Available for world-map root levels and removes the selected world-map assignment without deleting the level. The level then appears under Unassigned Levels.
+- `Delete` - Available for world-map and unassigned levels, including alt levels.
   - Deleting a level shows a confirmation prompt and **permanently** removes that level file from the project.
   - If the deleted level is part of an alt chain, the remaining chain is repaired automatically.
   - If a main assigned level is deleted and it has an alt, the first alt is promoted into its place.
@@ -66,11 +66,12 @@ Available controls from left to right:
 - ![Grid Lines](https://github.com/user-attachments/assets/921c40e8-9d3e-4422-9128-259ccd83f65e)![Grid Lines Off](https://github.com/user-attachments/assets/100c3b1e-9b4e-41a6-8d4f-64711c28b59a) `Grid Lines` - Toggles grid lines and row numbers on/off. Color and width can be configured in `Settings > Canvases`.
 - ![Screen Boundaries](https://github.com/user-attachments/assets/a9a2709f-c00d-40dc-8bc1-cc31d22bd1c9) `Screen Boundaries` - Toggles screen boundary lines (every 16 columns) and screen numbers on/off. Color and width can be configured in `Settings > Canvases`.
 - ![Overlays](https://github.com/user-attachments/assets/cfd10048-afae-4f37-8da3-07acbd5f56ef) `Overlays` - Toggles semi-transparent overlays and tile indicators on/off. Colors can be configured in `Settings > Canvases`.
-- ![Viewport](https://github.com/user-attachments/assets/58346c68-3982-488e-8feb-da6bb5c480c8) `Viewport` - Shows visible vertical area (WIP)
+- ![Viewport](https://github.com/user-attachments/assets/58346c68-3982-488e-8feb-da6bb5c480c8) `Viewport` - Shows visible vertical area (WIP).
 - ![Remove Screen](https://github.com/user-attachments/assets/e5b522af-3d2a-46d0-b436-9f93aab07e18)![Add Screen](https://github.com/user-attachments/assets/d9c5b350-ebbb-43fd-9b9f-5f4d1d71302f) - `Remove/Add Screen` - Removes the last screen or adds an empty screen to the end of the level. The number of screens is shown between the two buttons.
 - `Zoom` - Allows you to control the zoom level, including by entering a value manually.
 
 > ℹ️ A level can have a maximum of **16 screens** (256 tile columns).
+
 > ⚠️ **Important:** Some `objects`, e.g. all types of `Cannon fire`, are not rendered and are represented as a solid red tile. Turning `Overlays` off will hide them completely from the canvas.
 
 ## Level Canvas
@@ -82,16 +83,16 @@ Your main working area for editing rooms. `Generators` and `Objects` are placed 
 <img width="800" alt="Anim+P-Switch" src="https://github.com/user-attachments/assets/e50af3ed-cab2-4334-9490-f4b78c2906cd"/>
 
 > ℹ️ **Info:** Glossary used throughout this wiki:
-- `Var` means variable generator. These entries have extra parameters, and many of them are resizable in the editor. Ground runs, rectangles, slopes, pipes, and other shape-driven terrain pieces often live here. In the `Inspector`, a `Var` entry can expose width, height, or other generator parameters.
-- `Fixed` means fixed generator. These are still layout-side entries, but they place a predefined structure with no user-editable size parameters.
-- `Objects` use object-specific fields instead of generator parameters (mostly enemies).
-- `Entries` - any of the type above.
+> - `Var` means variable generator. These entries have extra parameters, and many of them are resizable in the editor. Ground runs, rectangles, slopes, pipes, and other shape-driven terrain pieces often live here. In the `Inspector`, a `Var` entry can expose width, height, or other generator parameters.
+> - `Fixed` means fixed generator. These are still layout-side entries, but they place a predefined structure with no user-editable size parameters.
+> - `Objects` use object-specific fields instead of generator parameters (mostly enemies).
+> - `Entries` - Any of the type above.
 
 Available controls:
 
 - Multi-select via Ctrl+Click or by drawing a bounding box.
 - `Pan` using the middle mouse button, scrollbars, or the mouse wheel.
-  - Default: scroll horizontally. Hold Shift + mouse wheel to scroll vertically. Can be changed in `Settings`.
+  - Default: scroll horizontally. Hold Shift + mouse wheel to scroll vertically. Can be configured in `Settings`.
 - `Zoom` using Ctrl+mouse wheel. Scroll direction can be inverted in `Settings`.
 - `Drag and Drop` any entry on the canvas to reposition it.
 - `Move` selected entry one tile at a time using arrow keys, or 4 tiles at a time using Ctrl+arrow keys.
@@ -101,7 +102,7 @@ Available controls:
 - `Delete` via Del key or right-click > Delete.
 - `Flip Horizontal` via H key. `Flip Vertical` via V key.
 - `Move to Back` via `[` or `Move to Front` via `]` (Ctrl+]/[ - to move all the way front back).
-- `Var` generators can be resized by dragging their resize handles of the bounding box.
+- `Var` generators can be resized by dragging their resize handles on the bounding box.
 
 > 💡 **Tip:** All shortcuts can be modified in `Settings`.
 
@@ -163,10 +164,10 @@ To save a prefab: right-click an entry on the canvas and select `Save as Prefab`
 ## Right panel tabs
 
 Right panel consists of:
-- `Inspector` - empty if no entry on `Canvas` is currently selected
+- `Inspector` - Empty if no entry on `Canvas` is currently selected
 - `Header` - Level-wide settings
-- `Junctions` - alt levels management
-- `Entries` - list of entries present on the level
+- `Junctions` - Alt levels management
+- `Entries` - List of entries present on the level
 
 ### Inspector
 
@@ -196,8 +197,8 @@ At the bottom of the Inspector, two buttons mirror the Move to Back / Move to Fr
 
 **Objects** may additionally expose:
 
-- `Variants` dropdown - available on some enemies, allows swapping the selected entry with another from the same family (e.g. swap Green Troopa for any other Troopa).
-- Special parameters - a small number of non-enemy objects expose highly specific additional fields. See individual object pages for details.
+- `Variants` dropdown - Available on some enemies, allows swapping the selected entry with another from the same family (e.g. swap Green Troopa for any other Troopa).
+- Special parameters - A small number of non-enemy objects expose highly specific additional fields. See individual object pages for details.
 <!-- expand later -->
 
 ---
@@ -263,7 +264,7 @@ Defines where Mario (or Luigi - co-op is real) enters the level. Applies to the 
 
 Manages the alt level assignment and defines how entries (pipes, doors) connect the current level to its alt level. For a full guide on creating alt levels and map exits, see [Alt Levels (page doesn't exist yet)](Alt-Levels).
 
-> ⚠️ **Important:** Alt levels are not the same as Common Exit rooms or Big `[?] Block` rooms - they don't require separate assignment but still require defining junction rules which are exposed on cards described below.
+> ⚠️ **Important:** Common Exit rooms or Big `[?] Block` rooms are not the same as alt levels - they don't require separate assignment - but they still require a defined junction.
 
 #### Sub Level
 
@@ -324,11 +325,11 @@ Columns visible per entry:
 
 > 💡 If you can't find or select an entry on the canvas, check here - it may be hidden or locked.
 
-**Render order** - within each screen, `Var` and `Fixed` entries are listed exactly in their render order: entries higher in the list render behind those below them. This order is independent of position and mirrors what you control with Move to Back / Move to Front on the canvas.
+**Render order** - Within each screen, `Var` and `Fixed` entries are listed exactly in their render order: entries higher in the list render behind those below them. This order is independent of position and mirrors what you control with Move to Back / Move to Front on the canvas.
 
 `Object` entries are always listed last within each screen and maintain their own order among themselves.
 
-**Selection sync** - clicking an entry selects it on the canvas. Double-clicking selects it and moves the canvas to that screen. Entries selected on the canvas are highlighted here as well.
+**Selection sync** - Clicking an entry selects it on the canvas. Double-clicking selects it and moves the canvas to that screen. Entries selected on the canvas are highlighted here as well.
 
 ----
 
