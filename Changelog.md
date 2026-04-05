@@ -1,6 +1,6 @@
 > Last updated: 2026-04-04
 
-## v0.1.1 (2026-04-04)
+## v0.1.1 (TBA)
 
 - Level Editor
   - The level tree context menu now includes Rename, Unassign, and Delete.
@@ -12,6 +12,10 @@
   - Any world-map and object-source references to the deleted level are cleared automatically to avoid broken references.
   - Enabled selection box for vars/fixed when "Overlay" toggle is off
   - Level editor canvas context menus now show shortcut hints for Cut, Copy, Paste, Duplicate, and Delete, and those hints stay in sync with custom keybindings.
+  - Fixed horizontal and vertical resizing for scaled-width/height generators so dragging now snaps correctly to each generator's actual multi-tile width.
+  - Prefab placement previews now render object members at their proper sprite size and offset instead of squishing them into a single tile.
+  - Level Header spawn dropdowns now show real in-game row/column meanings and are ordered by actual screen position.
+
 - Main application
   - Opening or creating a project from the hub now fully resets the current editor session first, so it behaves like a fresh app start into the new project. This clears open tabs and project-scoped UI state, flushes pending saves from the previous project, and prevents stale level/world map state from leaking across project switches.
 
