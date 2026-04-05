@@ -11,7 +11,7 @@ It consists of:
 2. [`Canvas Toolbar`](#canvas-toolbar) - Canvas settings and painting controls.
 3. [`World Map Canvas`](#world-map-canvas) - The main working area for painting tiles and placing nodes.
 4. [`Palette`](#palette) - Allows you to select tiles for placement.
-5. [`Right Panel`](#right-panel) - Contains 4 tabs: tile information [`Inspector`](#inspector), world-wide settings and Boom Boom effects [`Properties`](#properties), object placement and airship routes [`Map Objects`](#map-objects), and list of placed nodes [`Entries`](#entries).
+5. [`Right Panel`](#right-panel) - Contains 4 tabs: tile information [`Inspector`](#inspector), world-wide settings and Boom Boom effects [`Properties`](#properties), object placement and airship routes [`Map Objects`](#map-objects), and list of placed nodes [`Nodes`](#nodes-panel).
 
 > ℹ️ The World Map Editor works with three distinct element types:
 > - `Tiles` - Decorative map graphics painted onto the canvas. Most are purely visual, though some carry minor logic.
@@ -35,7 +35,7 @@ Canvas Toolbar provides controls for undo/redo, toggling visual aids, and adding
 
 Available controls from left to right:
 
-- ![Undo](https://github.com/user-attachments/assets/21e3bcf8-572a-401e-a169-435cb9ad5cfd) `Undo` (Ctrl+Z) - Undo last action.
+- ![Undo](https://github.com/user-attachments/assets/21e3bcf8-572a-401e-a169-435cb9ad5cfd) `Undo` (Ctrl+Z) - Undo last action, up to 500.
 - ![Redo](https://github.com/user-attachments/assets/1ed21951-fff3-4765-b7f6-03a683bc6750) `Redo` (Ctrl+Y / Ctrl+Shift+Z) - Redo last action.
 - ![Animation](https://github.com/user-attachments/assets/2c3c05d8-2ce3-43cb-84b3-d9a02bdeee28) `Animation` - Toggles tile animations as they appear in-game.
 - ![Grid Lines](https://github.com/user-attachments/assets/921c40e8-9d3e-4422-9128-259ccd83f65e)![Grid Lines Off](https://github.com/user-attachments/assets/100c3b1e-9b4e-41a6-8d4f-64711c28b59a) `Grid Lines` - Toggles grid lines on/off. Color and width can be configured in `Settings > Canvases`.
@@ -55,7 +55,7 @@ The main working area for painting tiles and placing nodes and objects.
 **Painting tiles:**
 - Single click places one tile and deselects it.
 - Hold Shift and click to place multiple instances of the selected tile.
-- Click and drag to paint continuously across the canvas.
+- Paint by clicking and dragging across the canvas.
 
 **Moving and deleting:**
 - Drag and drop any placed tile, node, or object to reposition it (or use arrow keys).
@@ -68,7 +68,7 @@ The main working area for painting tiles and placing nodes and objects.
   - Default: scrolls horizontally. Hold Shift + mouse wheel to scroll vertically. Direction can be configured in `Settings`.
 - `Zoom` using Ctrl+mouse wheel. Scroll direction can be configured in `Settings`.
 
-> ℹ️ There is no right-click context menu or multi-select on the World Map Canvas. Nodes are added via the [`Entries`](#entries) panel and placed at coordinates 0,0 by default. Objects are managed via the [`Map Objects`](#map-objects) panel and are not placed freely - see those sections for details.
+> ℹ️ There is no right-click context menu or multi-select on the World Map Canvas. Nodes are added via the [`Nodes`](#nodes-panel) panel and placed at coordinates 0,0 by default. Objects are managed via the [`Map Objects`](#map-objects) panel and are not placed freely - see those sections for details.
 
 ## World Map Palette
 
@@ -82,7 +82,7 @@ The Palette provides access to all placeable map tiles, organized into 3 tabs:
 
 A filter field above the tabs allows searching tiles by name or ID. Not all tiles are named yet.
 
-> ℹ️ The Palette contains tiles only. Nodes and objects are added and managed through their respective panels - [`Entries`](#entries) and [`Map Objects`](#map-objects).
+> ℹ️ The Palette contains tiles only. Nodes and objects are added and managed through their respective panels - [`Nodes`](#nodes-panel) and [`Map Objects`](#map-objects).
 
 ## Right Panel
 
@@ -90,22 +90,22 @@ Right panel consists of:
 - [`Inspector`](#inspector) - Shows information about the selected element on the canvas.
 - [`Properties`](#properties) - World-wide settings and Boom Boom effects.
 - [`Map Objects`](#map-objects) - Object placement and airship route settings.
-- [`Entries`](#entries) - List of all placed nodes.
+- [`Nodes`](#nodes-panel) - List of all placed nodes.
 
 ---
 
 ### Inspector
 
 <table align="right"><tr><td align="center">
-<img width="400" alt="Inspector view when a tile is selected" src="https://github.com/user-attachments/assets/d553ca82-a189-433c-b652-2a9c0e8d64c3"/>
-<br/><sub>Inspector view when a tile is selected</sub>
+<img width="400" alt="Regular (green), special (orange) nodes and map objects (purple) are visible<br>(Properties > Map objects turned off)" src="https://github.com/user-attachments/assets/6c7f6c72-540d-4bd0-8fbb-332e533421ed"/>
+<br/><sub>Regular (green), special (orange) nodes and map objects (purple) are visible<br>(Properties > Map objects turned off)</sub>
 </td></tr></table>
 
 Behavior depends on what is currently selected on the canvas:
 
 - **Tile selected** (yellow border) - Shows the tile name only.
 - **Node selected** (green, orange, or grey border - same color as the node marker) - Shows full node fields, described below.
-- **Object selected** (purple border) - The `Map Objects` panel opens automatically.
+- **Object selected** (purple border - same color as object marker) - The `Map Objects` panel opens automatically.
 
 > ℹ️ All node types share the following base fields: `Type`, `Screen`, `Y`, and `X`. These are not repeated in each node section below. All additional fields listed per node type appear beneath these.
 
@@ -194,6 +194,11 @@ Available rewards:
 
 #### Game Node
 
+<table align="right"><tr><td align="center">
+<img width="400" alt="List of games" src="https://github.com/user-attachments/assets/19670c18-e1fe-4030-9a80-82f339f88c1f"/>
+<br/><sub>List of games</sub>
+</td></tr></table>
+
 Defines a mini-game location - Spade Panel or N-Spade card game.
 
 **Additional fields:**
@@ -211,11 +216,18 @@ Defines a mini-game location - Spade Panel or N-Spade card game.
 
 > ℹ️ A `Prize` field is exposed because the vanilla ROM carries this data, but it has no effect in-game and will be removed in a future version of Bank12.
 
+---
+
 ### Properties
 
 World-wide settings for the currently open world map, organized into sections.
 
 ---
+
+<table align="right"><tr><td align="center">
+<img width="400" alt="Properties panel" src="https://github.com/user-attachments/assets/6c5d9751-48d6-4d0a-9c1f-f3179d0875e5"/>
+<br/><sub>Properties panel</sub>
+</td></tr></table>
 
 **World**
 
@@ -229,10 +241,8 @@ World-wide settings for the currently open world map, organized into sections.
 
 Controls how the camera behaves as Mario moves across the map.
 
-| Option | Description |
-|---|---|
-| `No Pan` | The map never scrolls regardless of screen count. Movement between screens uses world pipes instead. If a path leads to the edge of the current screen, Mario wraps around - but the layout underneath will be from the next screen, which is not visible. This is unintended behavior; use freely but expect edge cases. |
-| `1 Screen`, `2 Screens`, `3 Screens`, `4 Screens` | Camera pans as Mario moves. Select based on actual screen count. |
+`No Pan`- The map never scrolls regardless of screen count. Movement between screens uses world pipes instead. If a path leads to the edge of the current screen, Mario wraps around - but the layout underneath will be from the next screen, which is not visible. This is unintended behavior; use freely but expect edge cases.
+`1 Screen`, `2 Screens`, `3 Screens`, `4 Screens` - Camera pans as Mario moves. Select based on actual screen count.
 
 > 💡 World 8 in the vanilla game uses `No Pan` with 4 screens as an example of the pipes-based navigation approach.
 
@@ -254,7 +264,7 @@ Controls how the camera behaves as Mario moves across the map.
 
 **White House Reward**
 
-All White Toad Houses spawned within the same world share a single reward defined here. The list is different from regular Toad House rewards.
+All White Toad Houses spawned within the same world share a single reward defined here. The list is different from regular Toad House rewards and includes P-Wing and Anchor.
 
 ---
 
@@ -302,6 +312,65 @@ In the vanilla game, eligible tiles are:
 Any of these tiles placed on the map are automatically added to the dropdown. The tile replacement rules (which tile, replaced with what) can be edited in the **Tile Events** window under the `Removable Tiles` section.
 
 > 💡 `Open Level` button next to each effect - opens the level containing the Boom Boom object assigned to that effect in a new tab.
+
+### Map Objects
+
+Manages the 9 map object slots and airship route settings.
+
+---
+
+#### Map Objects
+
+<table align="right"><tr><td align="center">
+<img width="250" alt="Part of Objects panel" src="https://github.com/user-attachments/assets/cec861a1-44e6-4a3c-b41e-6d739224d8cb"/>
+<br/><sub>Part of Objects panel</sub>
+</td></tr></table>
+
+A fixed list of 9 slots (`[0]`–`[8]`). All slots are always present - unused slots have `Empty` selected in the object dropdown.
+
+Each slot contains:
+
+- `[#]` - Slot index.
+- `Object` - Dropdown to select the object type (e.g. Bros, Canoe). Select `Empty` to leave the slot unused.
+- `X`, `Y` - Coordinates on the map.
+
+Some object types expose an additional field when selected:
+
+- `Item` - Available for all Bros family objects and W7 Plant. Defines the single reward the player receives from a `Treasure Box (0x52)` object if one is present in the assigned level.
+
+> ⚠️ **Slot `[1]` is locked** - the object type cannot be changed and is always set to Airship. This defines the initial position from which the airship begins its route. Coordinates can still be modified.
+
+---
+
+#### Airship Routes
+
+The airship follows a route made up of 6 stops. Three route sets are available - `Set A`, `Set B`, and `Set C` - each with its own independent list of stops. The game randomly selects one route set each time the world is loaded.
+
+Each stop is defined by `X` and `Y` coordinates. Coordinates are absolute - not divided by screen.
+
+> 💡 All 6 stops should be filled with reachable map coordinates. Stops left at the default `0, 0` will send the airship to the top-left corner of the map.
+
+### Nodes panel
+
+<table align="right"><tr><td align="center">
+<img width="250" alt="Nodes panel" src="https://github.com/user-attachments/assets/a26ece14-ea80-4fb7-99e3-94f7a42864f2"/>
+<br/><sub>Nodes panel</sub>
+</td></tr></table>
+
+A list of all nodes placed on the current world map, organized by screen.
+
+A filter field at the top allows searching by node type or assigned level name.
+
+**Tree structure:** each screen appears as a root node, with its nodes listed beneath. Each entry is color-coded to match its marker on the map:
+- 🟢 Normal nodes
+- 🟠 Toad House and Game nodes
+- ⬜ Skip and No Level nodes
+
+Each entry displays: `[Node Type] Name · X · Y · Tileset`
+
+Clicking an entry selects the corresponding node on the canvas and opens its fields in the `Inspector`.
+
+> 💡 New nodes can be added via the **+ Add Node** button. The node is placed at coordinates 0, 0 by default and can be dragged to its target position on the canvas.
 
 ----
 
