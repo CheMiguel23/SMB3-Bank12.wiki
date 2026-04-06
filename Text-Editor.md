@@ -2,7 +2,8 @@
 
 # Overview
 
-<img width="800" alt="Text Editor" src="https://github.com/user-attachments/assets/710ca2a7-ee72-431c-8a46-b63fdb3bfffb" />
+<img width="800" alt="Text Editor" src="https://github.com/user-attachments/assets/74ebbf1d-9f77-4e6f-b884-28eca20516ec" />
+
 
 The Text Editor allows editing of in-game text. Changes are rendered in real time 
 using the actual in-game font and are saved automatically.
