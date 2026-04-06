@@ -1,8 +1,35 @@
-> Last updated: 2026-04-04
+> Last updated: 2026-04-05
 
-## v0.1.2
+## v0.1.2 (TBD)
 - Level Editor
-  - Fixed Hills/TS3-TS14 preview parity so several ceiling slope and corner generators that were showing as transparent in the editor now render the same raw metatiles the ROM uses in-game
+  - Fixed Hills/TS3-TS14 preview parity so several ceiling slope and corner generators that were showing as transparent in the editor now render the same raw metatiles the ROM uses in-game.
+  - Fixed TS6/TS7/TS8 generator id 34 so it previews as the ROM’s P-switch coin variant instead of incorrectly drawing a full two-row bridge.
+- World Map Editor
+  - CRITICAL: world-map slot lookups now follow SMB3 runtime order after add/move/delete/undo
+  - World map entry editing now correctly re-enables Toad House and Spade controls after switching away from World 9, and warp pipe no longer appears as a selectable entry type outside World 9.
+  - World map tile labels now show Plain Ground for tile 0x42 and explicit Level Panel 1 through Level Panel 10 names for tiles 0x03..0x0C across shared world-map UI
+  - World map node inspector now uses a simpler Screen / Y / X coordinate layout and no longer shows the redundant Section field.
+  - Regular Toad House reward dropdowns now use more accurate names for the mixed reward options.
+  - Boom Boom effect coordinates in the world map properties panel now use X/Y.
+  - The world map Entries panel is now called Nodes, with a full-width + Add Node button under the list.
+- Graphics Editor
+  - Drawing on the Metatiles tab now batches CHR updates until the mouse is released, which keeps the local editor preview live while avoiding the heavy per-pixel redraw churn that made painting feel laggy.
+  - Replacing a quadrant tile from the metatile picker now commits immediately, is undoable/redoable, persists with the project like other metatile edits, and updates the metatile atlas and previews right away.
+  - The CHR editor's level preview now renders with the same rendering path as the main level editor canvas, so what you see in the preview matches the editor much more closely.
+  - Right-click drag now continuously erases in the CHR editor’s Objects and Tiles tabs, with the same undo/redo and batched-save behavior as left-click painting, while Metatiles keeps its existing right-click action.
+  - In the CHR Metatiles editor, right-click/drag on the large metatile now erases pixels instead of opening tile swap; tile swapping stays on the smaller quadrant tiles below, keeping the workflow consistent with the other editors.
+  - Objects and Tiles in the CHR editor now support Alt+click color picking, matching the eyedropper behavior already available in Metatiles mode.
+  - CHR editor sub-tabs now remember their own last edited selection, so switching between Objects, Tiles, and Metatiles refreshes the right panel to the correct item instead of leaving stale content from the previous mode.
+  - Graphics editor previews now update live during palette edits.
+  - World map objects in CHR Editor Objects mode now show frame variants where the overworld sprite tables actually animate
+- Palette Editor
+  - Palette Editor now disables “set as active palette” unless the dialog is tied to the currently active level or world map, and it turns back off automatically when you switch away from that target context.
+  - Palette Editor now supports CHR Metatiles, Objects, and Tiles as active palette contexts, including a new metatile preview BG-row selector and cleaner tiles-mode palette controls.
+  - The palette editor now opens as a single window; clicking the palette button again reuses the existing editor instead of stacking duplicate windows.
+- Text Editor
+  - The Text Editor now only shows real ROM-backed World Map HUD and Status Bar text. Helper-only world-number rows were removed, and old projects silently drop the legacy status-bar helper slot on the next save.
+  - Spade and N-Spade instruction text now repack into PRG22 free space, so bonus panel text can exceed the original vanilla byte slots as long as the shared bonus-text pool still fits.
+  - Text constraints now track the currently edited row, bonus-panel text has a real 24-character row cap, and ROM/BPS builds are blocked when saved text exceeds SMB3's text constraints.
 
 -----
 
