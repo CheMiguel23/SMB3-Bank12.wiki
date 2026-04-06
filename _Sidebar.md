@@ -5,7 +5,7 @@
 **Application**
 - 💾 Memory Management
 - 🔨 Build ROM / BPS
-- ⚙️ Settings
+- [⚙️ Settings](Settings)
 - [🗂️ Project Hub](Project-Hub)
 
 **Editors**
