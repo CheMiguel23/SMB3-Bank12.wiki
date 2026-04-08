@@ -1,11 +1,17 @@
-> Last updated: 2026-04-05
+> Last updated: 2026-04-07
 
 ## v0.1.2 (TBD)
+
+`Assigning an already-assigned level moves the whole family cleanly, including alt levels and any manual object binding, the old source node becomes a safe No Level decoration node, and the ROM builder patches pointers using the current node identity instead of relying on a single index convention.`
+
+`This update brings breaking changes and major change to pointers assignment system, I would put v.0.2 on it but since user-base is almost non-existent, it stays as 0.1.2`
+
+- A critical nodes reindexing bug fixed, previous versions projects are corrupted.
+- A critical rebuilt-ROM world-map table discovery bug fixed so edited maps still decode correctly after a full build
 - Level Editor
   - Fixed Hills/TS3-TS14 preview parity so several ceiling slope and corner generators that were showing as transparent in the editor now render the same raw metatiles the ROM uses in-game.
   - Fixed TS6/TS7/TS8 generator id 34 so it previews as the ROM’s P-switch coin variant instead of incorrectly drawing a full two-row bridge.
 - World Map Editor
-  - CRITICAL: world-map slot lookups now follow SMB3 runtime order after add/move/delete/undo
   - World map entry editing now correctly re-enables Toad House and Spade controls after switching away from World 9, and warp pipe no longer appears as a selectable entry type outside World 9.
   - World map tile labels now show Plain Ground for tile 0x42 and explicit Level Panel 1 through Level Panel 10 names for tiles 0x03..0x0C across shared world-map UI
   - World map node inspector now uses a simpler Screen / Y / X coordinate layout and no longer shows the redundant Section field.
@@ -30,6 +36,9 @@
   - The Text Editor now only shows real ROM-backed World Map HUD and Status Bar text. Helper-only world-number rows were removed, and old projects silently drop the legacy status-bar helper slot on the next save.
   - Spade and N-Spade instruction text now repack into PRG22 free space, so bonus panel text can exceed the original vanilla byte slots as long as the shared bonus-text pool still fits.
   - Text constraints now track the currently edited row, bonus-panel text has a real 24-character row cap, and ROM/BPS builds are blocked when saved text exceeds SMB3's text constraints.
+- Settings
+  - Settings are now organized so shared canvas controls stay under Canvases, while level-editor-only display and behavior options live together under Level Editor.
+  - Added a Show tooltip on canvas checkbox under Level Editor settings
 
 -----
 
