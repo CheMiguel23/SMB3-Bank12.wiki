@@ -1,6 +1,6 @@
 > Last updated: 2026-04-07
 
-## v0.1.2 (TBD)
+## v0.1.2 (2026-04-07)
 
 `Assigning an already-assigned level moves the whole family cleanly, including alt levels and any manual object binding, the old source node becomes a safe No Level decoration node, and the ROM builder patches pointers using the current node identity instead of relying on a single index convention.`
 
