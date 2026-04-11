@@ -1,4 +1,24 @@
-> Last updated: 2026-04-07
+> Last updated: 2026-04-11
+
+## Unreleased
+
+- Settings
+  - Settings now has separate Level Canvas and Map Canvas tabs with independent grid, boundary, and navigation preferences.
+  - Changed tab order.
+- Level Editor
+  - It is now possible to duplicate a level directly from the left level tree, optionally copy its linked alt family; the new copies appear as unassigned levels
+  - Tundra/ice striped sky now renders correctly in the editor, CHR preview, and PNG exports
+  - TS1 width-0 big blocks now preview and validate their ROM-accurate shadow column
+  - Floating TS1 big-block selection boxes now match the editable block body instead of the decorative shadow
+  - Changing Level tileset now updates the real level tileset and immediately resyncs linked world-map node tilesets, including after reassigning nodes, reopening a project, and building unopened worlds
+- World Map Editor
+  - Normal world-map nodes now only let choose root normal levels or unassigned levels in the Layout/Object pickers.
+  - World Map Properties now includes a ROM-backed Anim speed field under Fill Tile, with vanilla exception notes for Worlds 3, 5, and 8 (watchout! for legacy projects speed is set to 0 by default)
+  - World map boundary guides now dim the columns that SMB3's gameplay border frame covers, with per-screen masking on non-scrolling maps and outer-edge masking on scrolling maps
+- Banks management
+  - bank-capacity displays now use exact vanilla layout-bank starts for known banks, so empty/shared bank capacity is reported accurately instead of using the old generic estimate.
+
+-----
 
 ## v0.1.2 (2026-04-07)
 
@@ -10,7 +30,7 @@
 - A critical rebuilt-ROM world-map table discovery bug fixed so edited maps still decode correctly after a full build
 - Level Editor
   - Fixed Hills/TS3-TS14 preview parity so several ceiling slope and corner generators that were showing as transparent in the editor now render the same raw metatiles the ROM uses in-game.
-  - Fixed TS6/TS7/TS8 generator id 34 so it previews as the ROM’s P-switch coin variant instead of incorrectly drawing a full two-row bridge.
+  - Fixed TS6/TS7/TS8 generator id 34 so it previews as the ROM's P-switch coin variant instead of incorrectly drawing a full two-row bridge.
 - World Map Editor
   - World map entry editing now correctly re-enables Toad House and Spade controls after switching away from World 9, and warp pipe no longer appears as a selectable entry type outside World 9.
   - World map tile labels now show Plain Ground for tile 0x42 and explicit Level Panel 1 through Level Panel 10 names for tiles 0x03..0x0C across shared world-map UI
@@ -22,7 +42,7 @@
   - Drawing on the Metatiles tab now batches CHR updates until the mouse is released, which keeps the local editor preview live while avoiding the heavy per-pixel redraw churn that made painting feel laggy.
   - Replacing a quadrant tile from the metatile picker now commits immediately, is undoable/redoable, persists with the project like other metatile edits, and updates the metatile atlas and previews right away.
   - The CHR editor's level preview now renders with the same rendering path as the main level editor canvas, so what you see in the preview matches the editor much more closely.
-  - Right-click drag now continuously erases in the CHR editor’s Objects and Tiles tabs, with the same undo/redo and batched-save behavior as left-click painting, while Metatiles keeps its existing right-click action.
+  - Right-click drag now continuously erases in the CHR editor's Objects and Tiles tabs, with the same undo/redo and batched-save behavior as left-click painting, while Metatiles keeps its existing right-click action.
   - In the CHR Metatiles editor, right-click/drag on the large metatile now erases pixels instead of opening tile swap; tile swapping stays on the smaller quadrant tiles below, keeping the workflow consistent with the other editors.
   - Objects and Tiles in the CHR editor now support Alt+click color picking, matching the eyedropper behavior already available in Metatiles mode.
   - CHR editor sub-tabs now remember their own last edited selection, so switching between Objects, Tiles, and Metatiles refreshes the right panel to the correct item instead of leaving stale content from the previous mode.
@@ -57,7 +77,7 @@
   - Fixed horizontal and vertical resizing for scaled-width/height generators so dragging now snaps correctly to each generator's actual multi-tile width.
   - Prefab placement previews now render object members at their proper sprite size and offset instead of squishing them into a single tile.
   - Level Header spawn dropdowns now show real in-game row/column meanings and are ordered by actual screen position.
-  - Junctions now warn when a destination screen points past the linked alt level’s screen count, without clamping or changing the raw stored value.
+  - Junctions now warn when a destination screen points past the linked alt level's screen count, without clamping or changing the raw stored value.
   - Level editor selection, multi-select, and resize flows now update the inspector through one canvas-owned path, reducing duplicate logic and keeping inspector state consistent without changing undo behavior.
 - Main application
   - Opening or creating a project from the hub now fully resets the current editor session first, so it behaves like a fresh app start into the new project. This clears open tabs and project-scoped UI state, flushes pending saves from the previous project, and prevents stale level/world map state from leaking across project switches.
