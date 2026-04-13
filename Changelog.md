@@ -1,4 +1,4 @@
-> Last updated: 2026-04-11
+> Last updated: 2026-04-12
 
 ## Unreleased
 
@@ -11,12 +11,21 @@
   - TS1 width-0 big blocks now preview and validate their ROM-accurate shadow column
   - Floating TS1 big-block selection boxes now match the editable block body instead of the decorative shadow
   - Changing Level tileset now updates the real level tileset and immediately resyncs linked world-map node tilesets, including after reassigning nodes, reopening a project, and building unopened worlds
+  - Editor canvas now renders TS13 width-0 long/double/pointy cloud; TS6/TS7/TS8 pipes, minipipes, and block generators underflow the same way the game does
+  - Desert fixed pyramids now render to their ROM-correct height in the editor, and their selection bounds follow the real stepped pyramid shape
+  - End-goal previews now render at the correct vertical position when the goal generator is placed below row 0
+  - Fortress windows, pillars, and hanging globes now use tighter selection footprints, so clicking and box-selecting targets the actual repeated columns instead of the empty gaps between them
 - World Map Editor
   - Normal world-map nodes now only let choose root normal levels or unassigned levels in the Layout/Object pickers.
   - World Map Properties now includes a ROM-backed Anim speed field under Fill Tile, with vanilla exception notes for Worlds 3, 5, and 8 (watchout! for legacy projects speed is set to 0 by default)
   - World map boundary guides now dim the columns that SMB3's gameplay border frame covers, with per-screen masking on non-scrolling maps and outer-edge masking on scrolling maps
+- CHR Editor
+  - CHR metatile editing now shows reuse counts for all four source tiles and includes a new affected-metatiles browser
+  - CHR editor tiles mode now includes a Tile Usage browser that shows which metatiles and object frames use the selected raw tile, with live-updating previews and filters
 - Banks management
   - bank-capacity displays now use exact vanilla layout-bank starts for known banks, so empty/shared bank capacity is reported accurately instead of using the old generic estimate.
+- Text Editor
+  - In 0.1.x, Sprite Words and Status Bar no longer appear in the Text Editor tree, while existing project and ROM compatibility for their underlying text data remains in place until 0.2.0.
 
 -----
 
